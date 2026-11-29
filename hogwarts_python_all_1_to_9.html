@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הוגוורטס: מסע הפייתון המלא (תרגילים 1–9)</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Fira+Code:wght@600&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: 'Rubik', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top center, #2d1438, #0f172a 75%);
+    color: #f8fafc;
+    margin: 0;
+    padding: 12px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .container {
+    background: rgba(23, 28, 46, 0.94);
+    border: 2px solid rgba(251, 191, 36, 0.35);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.78), 0 0 35px rgba(251, 191, 36, 0.15);
+    max-width: 740px;
+    width: 100%;
+    padding: 18px 14px;
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 18px;
+    background: #090d16;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid rgba(251, 191, 36, 0.25);
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-family: 'Rubik', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 2px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #b45309, #78350f);
+    color: #fef3c7;
+    border: 1px solid #fbbf24;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+  }
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hogwarts-banner {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .badge-gold {
+    display: inline-block;
+    background: linear-gradient(90deg, #d97706, #b45309);
+    color: #fef3c7;
+    border: 1px solid #fbbf24;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #fbbf24;
+    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+  }
+  .intro-text {
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #94a3b8;
+    margin: 12px 0 6px 0;
+  }
+  .lesson-card {
+    background: rgba(15, 23, 42, 0.8);
+    border-right: 4px solid #fbbf24;
+    border-radius: 13px;
+    padding: 10px 13px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .lesson-card.p2 { border-right-color: #38bdf8; }
+  .lesson-card.p3 { border-right-color: #f472b6; }
+  .lesson-title {
+    font-weight: 800;
+    color: #fbbf24;
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+  .lesson-card.p2 .lesson-title { color: #38bdf8; }
+  .lesson-card.p3 .lesson-title { color: #f472b6; }
+
+  .cta-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #d97706, #9333ea);
+    color: white;
+    border: 1px solid #fbbf24;
+    padding: 13px;
+    border-radius: 15px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
+  }
+
+  /* Stage 1 Matching */
+  .game-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .column-title {
+    font-weight: 800;
+    font-size: 13px;
+    color: #fbbf24;
+    margin-bottom: 8px;
+    text-align: center;
+    background: #090d16;
+    padding: 7px 6px;
+    border-radius: 10px;
+  }
+  .card {
+    background: linear-gradient(145deg, #28334e, #1a2236);
+    border: 2px solid #475569;
+    border-radius: 14px;
+    padding: 10px 8px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    user-select: none;
+    min-height: 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.3;
+  }
+  .card.selected {
+    background: linear-gradient(145deg, #581c87, #3b0764);
+    border-color: #fbbf24;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+  }
+  .card.matched {
+    background: linear-gradient(145deg, #065f46, #064e3b);
+    border-color: #34d399;
+    color: #a7f3d0;
+    cursor: default;
+  }
+  .card.wrong {
+    background: linear-gradient(145deg, #991b1b, #7f1d1d);
+    border-color: #f87171;
+  }
+  .en-pill {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    background: #090d16;
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .code-card {
+    direction: ltr;
+    text-align: left;
+    background: #090d16;
+    border: 2px solid #334155;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #e2e8f0;
+    margin-bottom: 12px;
+    overflow-x: auto;
+  }
+  .kw { color: #38bdf8; font-weight: bold; }
+  .fn { color: #c084fc; font-weight: bold; }
+  .str { color: #fbbf24; }
+  .num { color: #f472b6; }
+  .op { color: #34d399; }
+
+  .hint-box {
+    background: rgba(147, 51, 234, 0.16);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: #f3e8ff;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    background: linear-gradient(145deg, #28334e, #1a2236);
+    border: 2px solid #475569;
+    border-radius: 13px;
+    padding: 12px;
+    color: #f8fafc;
+    font-family: 'Rubik', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .opt-btn.correct {
+    background: linear-gradient(145deg, #065f46, #064e3b);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+  .opt-btn.wrong {
+    background: linear-gradient(145deg, #991b1b, #7f1d1d);
+    border-color: #f87171;
+  }
+  .status-bar {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 800;
+    font-size: 14.5px;
+    min-height: 22px;
+  }
+  .victory-box {
+    display: none;
+    margin-top: 12px;
+    background: rgba(6, 78, 59, 0.85);
+    border: 2px solid #34d399;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+  }
+  .step-pills {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .s-pill {
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    cursor: pointer;
+  }
+  .s-pill.active {
+    background: #fbbf24;
+    color: #090d16;
+    border-color: #fbbf24;
+  }
+  .sim-box {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .sim-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .sim-input {
+    flex: 1;
+    min-width: 120px;
+    background: #090d16;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #f8fafc;
+    font-family: 'Rubik', sans-serif;
+    font-size: 14px;
+  }
+  .sim-out {
+    direction: ltr;
+    text-align: left;
+    background: #090d16;
+    color: #34d399;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+    min-height: 38px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- TOP NAVIGATION (10 TABS IN 2 ROWS OF 5) -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('intro', this)">🏰 פתיחה</button>
+    <button class="tab-btn" onclick="switchTab('ex1', this)">⚡ תרגיל 1</button>
+    <button class="tab-btn" onclick="switchTab('ex2', this)">🪄 תרגיל 2</button>
+    <button class="tab-btn" onclick="switchTab('ex3', this)">⏳ תרגיל 3</button>
+    <button class="tab-btn" onclick="switchTab('ex4', this)">🦉 תרגיל 4</button>
+    <button class="tab-btn" onclick="switchTab('ex5', this)">⚗️ תרגיל 5</button>
+    <button class="tab-btn" onclick="switchTab('ex6', this)">🍕 תרגיל 6</button>
+    <button class="tab-btn" onclick="switchTab('ex7', this)">🔮 תרגיל 7</button>
+    <button class="tab-btn" onclick="switchTab('ex8', this)">🐉 תרגיל 8</button>
+    <button class="tab-btn" onclick="switchTab('ex9', this)">🏆 תרגיל 9</button>
+  </div>
+
+  <!-- TAB 0: INTRO -->
+  <div id="tab-intro" class="tab-panel active">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">⚡ הוגוורטס • כל דף העבודה במקום אחד</div>
+      <h1>מסע הפייתון השלם (תרגילים 1–9)</h1>
+    </div>
+    <p class="intro-text">
+      המחשב הוא כמו שוליה צעיר בהוגוורטס: הוא יעשה <b>בדיוק</b> את הלחש שתטילו עליו, אבל אם תטעו באות אחת או תוותרו על מרכאות — הקדרה תתפוצץ!
+    </p>
+    
+    <div class="section-label">חלק א׳ – כספות ולחשים בסיסיים (1–3)</div>
+    <div class="lesson-card">
+      <div class="lesson-title">⚡ תרגיל 1 – כספות בגרינגוטס</div>
+      פתיחת כספת בזיכרון (<b>משתנה</b>), הדבקת שם והפקדת מספרים או מילים במרכאות (<span class="en-pill">"..."</span>).
+    </div>
+    <div class="lesson-card">
+      <div class="lesson-title">🪄 תרגיל 2 – לחשים מתעתעים</div>
+      ההבדל בין שם הכספת למילה במרכאות, כישוף הכפלת מילים, ודבק מגע (<span class="en-pill">+</span>) מול פסיק מנומס (<span class="en-pill">,</span>).
+    </div>
+    <div class="lesson-card">
+      <div class="lesson-title">⏳ תרגיל 3 – מחולל הזמן</div>
+      מעקב אחרי כספת שהתוכן שלה מתעדכן ונדרס בכל שורה מחדש.
+    </div>
+
+    <div class="section-label">חלק ב׳ – קליטת נתונים מהמשתמש וחישובים (4–7)</div>
+    <div class="lesson-card p2">
+      <div class="lesson-title">🦉 תרגיל 4 – כובע המיון (<span class="en-pill">input</span>)</div>
+      שואלים את המשתמש שאלות בעזרת <span class="en-pill">input()</span> ושומרים את תשובותיו.
+    </div>
+    <div class="lesson-card p2">
+      <div class="lesson-title">⚗️ תרגיל 5 – מלכודת המילים (<span class="en-pill">int(input())</span>)</div>
+      המרת קלט למספר שלם בעזרת <span class="en-pill">int()</span> כדי שאפשר יהיה לעשות איתו חשבון.
+    </div>
+    <div class="lesson-card p2">
+      <div class="lesson-title">🍕 תרגיל 6 – משתה הפיצות</div>
+      מחשבון אמיתי שמחשב עלות הזמנת פיצות (60 ש"ח למגש).
+    </div>
+    <div class="lesson-card p2">
+      <div class="lesson-title">🔮 תרגיל 7 – תיקון שיקויים שבורים</div>
+      מציאת 3 באגים נפוצים בקוד ותיקונם.
+    </div>
+
+    <div class="section-label">חלק ג׳ – אתגרי הבוס המסכמים (8–9)</div>
+    <div class="lesson-card p3">
+      <div class="lesson-title">🐉 תרגיל 8 – מחשבון שטח וממוצע</div>
+      קליטת מספרים, חישוב שטח מלבן וממוצע ציונים עם סוגריים.
+    </div>
+    <div class="lesson-card p3">
+      <div class="lesson-title">🏆 תרגיל 9 – גמר גביע הקוסמים (החלפת כספות)</div>
+      האתגר הגדול: איך מחליפים תוכן בין שתי כספות בעזרת כספת עזר!
+    </div>
+
+    <button class="cta-btn" onclick="goTab(1)">מתחילות בתרגיל 1 ⚡</button>
+  </div>
+
+  <!-- TAB 1: EX 1 -->
+  <div id="tab-ex1" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">⚡ תרגיל 1 • כספות גרינגוטס</div>
+      <h1>התאימו את הלחש לכספת</h1>
+    </div>
+    <div class="game-board">
+      <div>
+        <div class="column-title">🧙‍♂️ מושג בהוגוורטס</div>
+        <div id="terms-col"></div>
+      </div>
+      <div>
+        <div class="column-title">📜 הקוד בתרגיל 1</div>
+        <div id="defs-col"></div>
+      </div>
+    </div>
+    <div class="status-bar" id="status-1"></div>
+    <div class="victory-box" id="victory-1">
+      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 הכספת נפתחה! הנה הקוד לתרגיל 1:</h3>
+      <div class="code-card">
+        name = <span class="str">"Clarissa"</span><br>
+        age = <span class="num">12</span><br>
+        <span class="kw">print</span>(<span class="str">"My name is:"</span>, name)<br>
+        <span class="kw">print</span>(<span class="str">"My age is:"</span>, age)
+      </div>
+      <button class="cta-btn" onclick="goTab(2)">המשיכו לתרגיל 2 🪄</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: EX 2 -->
+  <div id="tab-ex2" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">🪄 תרגיל 2 • לחשים מתעתעים</div>
+      <h1 id="ex2-title">סעיף א'</h1>
+    </div>
+    <div class="step-pills" id="ex2-pills">
+      <button class="s-pill active" onclick="loadEx2(0)">סעיף א'</button>
+      <button class="s-pill" onclick="loadEx2(1)">סעיף ב'</button>
+      <button class="s-pill" onclick="loadEx2(2)">סעיף ג'</button>
+      <button class="s-pill" onclick="loadEx2(3)">סעיף ד'</button>
+    </div>
+    <div class="code-card" id="ex2-code"></div>
+    <div class="hint-box" id="ex2-hint"></div>
+    <div class="options-grid" id="ex2-opts"></div>
+    <div class="status-bar" id="status-2"></div>
+    <button class="cta-btn" id="ex2-next" style="display:none;" onclick="nextEx2()">לסעיף הבא 🪄</button>
+  </div>
+
+  <!-- TAB 3: EX 3 -->
+  <div id="tab-ex3" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">⏳ תרגיל 3 • מחולל הזמן</div>
+      <h1>מונה הצפיות (השמה דורסת)</h1>
+    </div>
+    <div class="code-card">
+      views = <span class="num">10</span><br>
+      views = views <span class="op">+</span> <span class="num">5</span><br>
+      views = views <span class="op">-</span> <span class="num">3</span><br>
+      <span class="kw">print</span>(<span class="str">"Current views:"</span>, views)<br>
+      views = <span class="num">100</span><br>
+      <span class="kw">print</span>(<span class="str">"Viral views:"</span>, views)
+    </div>
+    <div class="hint-box">
+      ⏳ <b>סוד מחולל הזמן:</b> בכל שורה שבה כותבים <span class="en-pill">views = ...</span>, התוכן הישן בכספת נמחק ומוחלף בערך החדש!
+    </div>
+    <div id="ex3-quiz">
+      <div class="lesson-title" id="ex3-q-title" style="text-align:center; margin-bottom:10px;"></div>
+      <div class="options-grid" id="ex3-opts"></div>
+      <div class="status-bar" id="status-3"></div>
+      <button class="cta-btn" id="ex3-next" style="display:none;" onclick="nextEx3()">לשאלה הבאה ⏳</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: EX 4 -->
+  <div id="tab-ex4" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">🦉 תרגיל 4 • כובע המיון</div>
+      <h1>היכרות אישית עם <span class="en-pill">input()</span></h1>
+    </div>
+    <div class="hint-box">
+      🦉 <b>סוד הקסם:</b> הפקודה <span class="en-pill">input("שאלה")</span> עוצרת את התוכנית, מציגה שאלה למשתמש, ושומרת את מה שהוא הקליד בתוך הכספת!
+    </div>
+    <div id="ex4-quiz">
+      <div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזה קוד שואל שם ותחביב ומדפיס בדיוק כמו בדף?</div>
+      <div class="options-grid" id="ex4-opts"></div>
+      <div class="status-bar" id="status-4"></div>
+    </div>
+    <div class="victory-box" id="victory-4">
+      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 בול! הנה הקוד המלא של תרגיל 4 להרצה:</h3>
+      <div class="code-card">
+        user_name = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)<br>
+        hobby = <span class="fn">input</span>(<span class="str">"What is your hobby? "</span>)<br>
+        <span class="kw">print</span>(<span class="str">"Nice to meet you"</span>, user_name)<br>
+        <span class="kw">print</span>(<span class="str">"I also like"</span>, hobby, <span class="str">"!"</span>)
+      </div>
+      <div class="sim-box">
+        <div style="font-size:13px; color:#bae6fd; margin-bottom:6px;">נסו בעצמכן כאן:</div>
+        <div class="sim-row">
+          <input class="sim-input" id="sim4-name" placeholder="שם (למשל Dana)">
+          <input class="sim-input" id="sim4-hobby" placeholder="תחביב (למשל Coding)">
+        </div>
+        <button class="cta-btn" style="margin-top:4px; padding:9px;" onclick="runSim4()">הריצו סימולציה ▶️</button>
+        <div class="sim-out" id="sim4-out">הפלט יופיע כאן...</div>
+      </div>
+      <button class="cta-btn" onclick="goTab(5)">לתרגיל 5 ⚗️</button>
+    </div>
+  </div>
+
+  <!-- TAB 5: EX 5 -->
+  <div id="tab-ex5" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">⚗️ תרגיל 5 • מלכודת המילים</div>
+      <h1>מחשבון הגיל: למה חייבים <span class="en-pill">int()</span>?</h1>
+    </div>
+    <div class="code-card">
+      age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"How old are you? "</span>))<br>
+      future_age = age <span class="op">+</span> <span class="num">10</span><br>
+      <span class="kw">print</span>(<span class="str">"In 10 years, you will be:"</span>, future_age)
+    </div>
+    <div class="hint-box">
+      ⚗️ <b>סוד הקסם:</b> הפקודה <span class="en-pill">input()</span> תמיד מביאה מילה (String)! בלי העטיפה של <span class="en-pill">int(...)</span> המחשב ינסה לחבר מילה למספר ויתפוצץ.
+    </div>
+    <div id="ex5-quiz">
+      <div class="lesson-title" id="ex5-q-title" style="text-align:center; margin-bottom:10px;"></div>
+      <div class="options-grid" id="ex5-opts"></div>
+      <div class="status-bar" id="status-5"></div>
+      <button class="cta-btn" id="ex5-next" style="display:none;" onclick="nextEx5()">לשאלה הבאה ⚗️</button>
+    </div>
+  </div>
+
+  <!-- TAB 6: EX 6 -->
+  <div id="tab-ex6" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">🍕 תרגיל 6 • משתה הפיצות</div>
+      <h1>בניית מחשבון הפיצות</h1>
+    </div>
+    <div class="hint-box">
+      🍕 <b>המשימה:</b> כל מגש פיצה עולה <b>60 ש"ח</b>. צריך לקלוט כמה פיצות המשתמש רוצה (כמספר שלם!), לחשב סה"כ ולהדפיס.
+    </div>
+    <div id="ex6-quiz">
+      <div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזו שורה קולטת את כמות הפיצות בצורה נכונה לחישוב?</div>
+      <div class="options-grid" id="ex6-opts"></div>
+      <div class="status-bar" id="status-6"></div>
+    </div>
+    <div class="victory-box" id="victory-6">
+      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 מעולה! הנה הקוד השלם של תרגיל 6:</h3>
+      <div class="code-card">
+        pizzas = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"How many pizzas do you want? "</span>))<br>
+        total_price = pizzas <span class="op">*</span> <span class="num">60</span><br>
+        <span class="kw">print</span>(<span class="str">"Total price is:"</span>, total_price)
+      </div>
+      <div class="sim-box">
+        <div class="sim-row">
+          <input class="sim-input" type="number" id="sim6-num" placeholder="כמה פיצות להזמין? (למשל 3)">
+        </div>
+        <button class="cta-btn" style="margin-top:4px; padding:9px;" onclick="runSim6()">חשבו מחיר ▶️</button>
+        <div class="sim-out" id="sim6-out">Total price is: ...</div>
+      </div>
+      <button class="cta-btn" onclick="goTab(7)">לתרגיל 7 – תיקון באגים 🔮</button>
+    </div>
+  </div>
+
+  <!-- TAB 7: EX 7 -->
+  <div id="tab-ex7" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">🔮 תרגיל 7 • תיקון שיקויים שבורים</div>
+      <h1>מצאו את הבאג (Debugging)</h1>
+    </div>
+    <div id="ex7-quiz">
+      <div class="lesson-title" id="ex7-title" style="text-align:center; margin-bottom:8px;"></div>
+      <div class="code-card" id="ex7-code"></div>
+      <div class="hint-box" id="ex7-hint"></div>
+      <div class="options-grid" id="ex7-opts"></div>
+      <div class="status-bar" id="status-7"></div>
+      <button class="cta-btn" id="ex7-next" style="display:none;" onclick="nextEx7()">לשיקוי הבא 🔮</button>
+    </div>
+  </div>
+
+  <!-- TAB 8: EX 8 -->
+  <div id="tab-ex8" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">🐉 תרגיל 8 • אתגר הבוס הראשון</div>
+      <h1>חישוב ממוצע ציונים ושטח</h1>
+    </div>
+    <div class="hint-box">
+      🐉 <b>סוד הקסם:</b> בפייתון, בדיוק כמו בחשבון, כפל וחילוק קודמים לחיבור! לכן כשמחשבים ממוצע של 2 ציונים, חייבים לשים <b>סוגריים</b> סביב החיבור: <span class="en-pill">(g1 + g2) / 2</span>.
+    </div>
+    <div id="ex8-quiz">
+      <div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזו נוסחה מחשבת נכון את הממוצע של הציון 80 והציון 100?</div>
+      <div class="options-grid" id="ex8-opts"></div>
+      <div class="status-bar" id="status-8"></div>
+    </div>
+    <div class="victory-box" id="victory-8">
+      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 אלופות! הנה הקוד המלא של תרגיל 8 להרצה:</h3>
+      <div class="code-card">
+        grade1 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter first grade: "</span>))<br>
+        grade2 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter second grade: "</span>))<br>
+        avg = (grade1 <span class="op">+</span> grade2) <span class="op">/</span> <span class="num">2</span><br>
+        <span class="kw">print</span>(<span class="str">"The average is:"</span>, avg)
+      </div>
+      <div class="sim-box">
+        <div style="font-size:13px; color:#bae6fd; margin-bottom:6px;">בדקו מחשבון ממוצע חי:</div>
+        <div class="sim-row">
+          <input class="sim-input" type="number" id="sim8-g1" placeholder="ציון 1 (למשל 85)">
+          <input class="sim-input" type="number" id="sim8-g2" placeholder="ציון 2 (למשל 95)">
+        </div>
+        <button class="cta-btn" style="margin-top:4px; padding:9px;" onclick="runSim8()">חשבו ממוצע ▶️</button>
+        <div class="sim-out" id="sim8-out">The average is: ...</div>
+      </div>
+      <button class="cta-btn" onclick="goTab(9)">לאתגר הגמר – תרגיל 9 🏆</button>
+    </div>
+  </div>
+
+  <!-- TAB 9: EX 9 -->
+  <div id="tab-ex9" class="tab-panel">
+    <div class="hogwarts-banner">
+      <div class="badge-gold">🏆 תרגיל 9 • גמר גביע הקוסמים</div>
+      <h1>חידת החלפת הכספות (Swap)</h1>
+    </div>
+    <div class="code-card">
+      cup1 = <span class="str">"Juice"</span><br>
+      cup2 = <span class="str">"Water"</span><br>
+      <span style="color:#64748b;"># איך מחליפים ביניהן כך שב-cup1 יהיה Water וב-cup2 יהיה Juice?</span><br>
+      temp = cup1<br>
+      cup1 = cup2<br>
+      cup2 = temp
+    </div>
+    <div class="hint-box">
+      🏆 <b>סיפור הכוסות:</b> דמיינו שביד ימין יש כוס מיץ (<span class="en-pill">cup1</span>) וביד שמאל כוס מים (<span class="en-pill">cup2</span>). אי אפשר לשפוך ישר אחת לשנייה בלי שיתערבבו — לכן מביאים <b>כוס שלישית ריקה</b> (<span class="en-pill">temp</span>)!
+    </div>
+    <div id="ex9-quiz">
+      <div class="lesson-title" id="ex9-q-title" style="text-align:center; margin-bottom:10px;"></div>
+      <div class="options-grid" id="ex9-opts"></div>
+      <div class="status-bar" id="status-9"></div>
+      <button class="cta-btn" id="ex9-next" style="display:none;" onclick="nextEx9()">לשאלה הבאה 🏆</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const tabIds = ['intro', 'ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex9'];
+
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goTab(idx) {
+  const btns = document.querySelectorAll('.tab-btn');
+  switchTab(tabIds[idx], btns[idx]);
+}
+
+/* --- STAGE 1 --- */
+const pairs1 = [
+  { id: 1, term: '🏦 כספת / משתנה <span class="en-pill">Variable</span>', def: 'השמות <span class="en-pill">name</span> ו-<span class="en-pill">age</span>' },
+  { id: 2, term: '🪄 לחש הפקדה <span class="en-pill">Assignment</span>', def: 'הסימן <span class="en-pill">=</span> שמכניס לכספת' },
+  { id: 3, term: '📜 מגילת קלף <span class="en-pill">String</span>', def: 'טקסט במרכאות <span class="en-pill">"My name is:"</span>' },
+  { id: 4, term: '🪙 מטבע זהב <span class="en-pill">Integer</span>', def: 'הגיל <span class="en-pill">12</span> (בלי מרכאות)' },
+  { id: 5, term: '🦉 ינשוף דואר <span class="en-pill">Output</span>', def: 'הפקודה <span class="en-pill">print(...)</span> למסך' }
+];
+let selT = null, selD = null, matched1 = 0;
+
+function initEx1() {
+  const tc = document.getElementById('terms-col');
+  const dc = document.getElementById('defs-col');
+  tc.innerHTML = ''; dc.innerHTML = '';
+  [...pairs1].sort(() => Math.random() - 0.5).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'card'; d.innerHTML = p.term; d.dataset.id = p.id;
+    d.onclick = () => pick1(d, 't'); tc.appendChild(d);
+  });
+  [...pairs1].sort(() => Math.random() - 0.5).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'card'; d.innerHTML = p.def; d.dataset.id = p.id;
+    d.onclick = () => pick1(d, 'd'); dc.appendChild(d);
+  });
+}
+
+function pick1(el, type) {
+  if (el.classList.contains('matched')) return;
+  if (type === 't') {
+    if (selT) selT.classList.remove('selected');
+    selT = el; el.classList.add('selected');
+  } else {
+    if (selD) selD.classList.remove('selected');
+    selD = el; el.classList.add('selected');
+  }
+  if (selT && selD) {
+    const st = document.getElementById('status-1');
+    if (selT.dataset.id === selD.dataset.id) {
+      selT.classList.remove('selected'); selD.classList.remove('selected');
+      selT.classList.add('matched'); selD.classList.add('matched');
+      selT = null; selD = null; matched1++;
+      st.style.color = '#34d399'; st.textContent = 'לחש מדויק! ⚡';
+      if (matched1 === pairs1.length) {
+        st.textContent = '';
+        document.getElementById('victory-1').style.display = 'block';
+      }
+    } else {
+      const a = selT, b = selD;
+      a.classList.add('wrong'); b.classList.add('wrong');
+      st.style.color = '#f87171'; st.textContent = 'הקדרה העלתה עשן! נסו שוב 💥';
+      selT = null; selD = null;
+      setTimeout(() => { a.classList.remove('selected', 'wrong'); b.classList.remove('selected', 'wrong'); }, 450);
+    }
+  }
+}
+
+/* --- STAGE 2 --- */
+const q2Data = [
+  {
+    title: "סעיף א' – כספת מול מגילת קלף",
+    code: `player = <span class="str">"Mario"</span><br><span class="kw">print</span>(player)<br><span class="kw">print</span>(<span class="str">"player"</span>)`,
+    hint: "🪄 <b>סוד הקסם:</b> בלי מרכאות השוליה פותח את הכספת. עם מרכאות הוא מעתיק את המילה כמו שהיא!",
+    opts: [
+      { t: 'שורה 1: <span class="en-pill">Mario</span> | שורה 2: <span class="en-pill">Mario</span>', ok: false },
+      { t: 'שורה 1: <span class="en-pill">Mario</span> | שורה 2: <span class="en-pill">player</span>', ok: true },
+      { t: 'שורה 1: <span class="en-pill">player</span> | שורה 2: <span class="en-pill">Mario</span>', ok: false },
+      { t: 'שורה 1: <span class="en-pill">player</span> | שורה 2: <span class="en-pill">player</span>', ok: false }
+    ]
+  },
+  {
+    title: "סעיף ב' – לחש הכפלה (ג'מיניו!)",
+    code: `text = <span class="str">"Goal"</span><br><span class="kw">print</span>(text <span class="op">*</span> <span class="num">3</span>)`,
+    hint: "🪄 <b>סוד הקסם:</b> כישוף הכפלה על מילה מדביק אותה 3 פעמים ברצף בלי שום רווח!",
+    opts: [
+      { t: '<span class="en-pill">Goal Goal Goal</span>', ok: false },
+      { t: '<span class="en-pill">GoalGoalGoal</span>', ok: true },
+      { t: '<span class="en-pill">texttexttext</span>', ok: false },
+      { t: '<span class="en-pill">12</span>', ok: false }
+    ]
+  },
+  {
+    title: "סעיף ג' – ספירת מטבעות זהב",
+    code: `num = <span class="num">10</span><br><span class="kw">print</span>(num <span class="op">*</span> <span class="num">3</span>)`,
+    hint: "🪄 <b>סוד הקסם:</b> כאן אין מרכאות – זה מספר אמיתי! המחשב מכפיל רגיל.",
+    opts: [
+      { t: '<span class="en-pill">101010</span>', ok: false },
+      { t: '<span class="en-pill">30</span>', ok: true },
+      { t: '<span class="en-pill">numnumnum</span>', ok: false },
+      { t: '<span class="en-pill">10 * 3</span>', ok: false }
+    ]
+  },
+  {
+    title: "סעיף ד' – לחש הדבקה מול רווח מנומס",
+    code: `w1 = <span class="str">"Hello"</span><br>w2 = <span class="str">"World"</span><br><span class="kw">print</span>(w1 <span class="op">+</span> w2)<br><span class="kw">print</span>(w1, w2)`,
+    hint: "🪄 <b>סוד הקסם:</b> הסימן <span class='en-pill'>+</span> מדביק מילים חזק בלי רווח. הפסיק <span class='en-pill'>,</span> מוסיף רווח אוטומטי!",
+    opts: [
+      { t: 'שורה 1: <span class="en-pill">Hello World</span> | שורה 2: <span class="en-pill">Hello World</span>', ok: false },
+      { t: 'שורה 1: <span class="en-pill">HelloWorld</span> | שורה 2: <span class="en-pill">Hello World</span>', ok: true },
+      { t: 'שורה 1: <span class="en-pill">Hello World</span> | שורה 2: <span class="en-pill">HelloWorld</span>', ok: false },
+      { t: 'שורה 1: <span class="en-pill">HelloWorld</span> | שורה 2: <span class="en-pill">HelloWorld</span>', ok: false }
+    ]
+  }
+];
+let cur2 = 0;
+
+function loadEx2(idx) {
+  cur2 = idx;
+  const q = q2Data[idx];
+  document.getElementById('ex2-title').textContent = q.title;
+  document.getElementById('ex2-code').innerHTML = q.code;
+  document.getElementById('ex2-hint').innerHTML = q.hint;
+  document.getElementById('status-2').textContent = '';
+  document.getElementById('ex2-next').style.display = 'none';
+  document.querySelectorAll('#ex2-pills .s-pill').forEach((p, i) => {
+    p.classList.toggle('active', i === idx);
+  });
+  const box = document.getElementById('ex2-opts');
+  box.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.innerHTML = `<span>${o.t}</span><span>${['1️⃣','2️⃣','3️⃣','4️⃣'][i]}</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-2');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct');
+        st.style.color = '#34d399'; st.textContent = 'מעולה! פיצחתן את הלחש! ✨';
+        const nb = document.getElementById('ex2-next');
+        nb.textContent = cur2 < 3 ? 'לסעיף הבא 🪄' : 'עוברות לתרגיל 3 ⏳';
+        nb.style.display = 'block';
+      } else {
+        b.classList.add('wrong');
+        st.style.color = '#f87171'; st.textContent = 'לא בדיוק, נסו שוב! 🔮';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+function nextEx2() {
+  if (cur2 < 3) loadEx2(cur2 + 1);
+  else goTab(3);
+}
+
+/* --- STAGE 3 --- */
+const q3Data = [
+  {
+    q: "א. מה הערך בכספת views אחרי שורה 2 (10 + 5)?",
+    opts: [{ t: "10", ok: false }, { t: "15", ok: true }, { t: "5", ok: false }]
+  },
+  {
+    q: "ב. מה הערך בכספת views אחרי שורה 3 (15 - 3)?",
+    opts: [{ t: "15", ok: false }, { t: "7", ok: false }, { t: "12", ok: true }]
+  },
+  {
+    q: "ג. מה יודפס על המסך בשורה 4?",
+    opts: [{ t: '<span class="en-pill">Current views: 12</span>', ok: true }, { t: '<span class="en-pill">Current views: 10</span>', ok: false }, { t: '<span class="en-pill">Current views: views</span>', ok: false }]
+  },
+  {
+    q: "ד. מה יודפס על המסך בשורה 6?",
+    opts: [{ t: '<span class="en-pill">Viral views: 112</span>', ok: false }, { t: '<span class="en-pill">Viral views: 100</span>', ok: true }, { t: '<span class="en-pill">Viral views: 12</span>', ok: false }]
+  }
+];
+let cur3 = 0;
+
+function loadEx3(idx) {
+  cur3 = idx;
+  const item = q3Data[idx];
+  document.getElementById('ex3-q-title').textContent = item.q;
+  document.getElementById('status-3').textContent = '';
+  document.getElementById('ex3-next').style.display = 'none';
+  const box = document.getElementById('ex3-opts');
+  box.innerHTML = '';
+  item.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.innerHTML = `<span>${o.t}</span><span>⚡</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-3');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct');
+        st.style.color = '#34d399'; st.textContent = 'בול! 10 נקודות לגריפינדור! 🦁';
+        const nb = document.getElementById('ex3-next');
+        nb.textContent = cur3 < 3 ? 'לשאלה הבאה ⏳' : 'עוברות לתרגיל 4 🦉';
+        nb.style.display = 'block';
+      } else {
+        b.classList.add('wrong');
+        st.style.color = '#f87171'; st.textContent = 'בדקו שוב מה היה הערך הקודם בכספת! ⏳';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+function nextEx3() {
+  if (cur3 < 3) loadEx3(cur3 + 1);
+  else goTab(4);
+}
+
+/* --- STAGE 4 --- */
+const ex4Opts = [
+  { t: '<span class="en-pill">user_name = print("What is your name?")</span>', ok: false },
+  { t: '<span class="en-pill">user_name = input("What is your name? ")</span> + <span class="en-pill">print(...)</span>', ok: true },
+  { t: '<span class="en-pill">"user_name" = input("What is your name?")</span>', ok: false }
+];
+function initEx4() {
+  const box = document.getElementById('ex4-opts');
+  ex4Opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.innerHTML = `<span>${o.t}</span><span>🦉</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-4');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct'); st.textContent = '';
+        document.getElementById('victory-4').style.display = 'block';
+      } else {
+        b.classList.add('wrong'); st.style.color = '#f87171';
+        st.textContent = 'זכרו: שומרים את input בתוך משתנה בלי מרכאות על שם המשתנה!';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+function runSim4() {
+  const n = document.getElementById('sim4-name').value || 'Dana';
+  const h = document.getElementById('sim4-hobby').value || 'Coding';
+  document.getElementById('sim4-out').innerHTML = `Nice to meet you ${n}<br>I also like ${h} !`;
+}
+
+/* --- STAGE 5 --- */
+const q5Data = [
+  {
+    q: "שאלה 1: מה יקרה אם נמחק את int() ונשאיר רק input()?",
+    opts: [
+      { t: "התוכנית תקרוס (שגיאת TypeError) כי אי אפשר לחבר מילה למספר 10", ok: true },
+      { t: "המחשב יחשב רגיל בלי בעיה", ok: false },
+      { t: "יודפס 1210", ok: false }
+    ]
+  },
+  {
+    q: "שאלה 2: אם המשתמש מקליד 12, מה יודפס בסוף?",
+    opts: [
+      { t: '<span class="en-pill">In 10 years, you will be: 12</span>', ok: false },
+      { t: '<span class="en-pill">In 10 years, you will be: 22</span>', ok: true },
+      { t: '<span class="en-pill">In 10 years, you will be: future_age</span>', ok: false }
+    ]
+  }
+];
+let cur5 = 0;
+function loadEx5(idx) {
+  cur5 = idx;
+  const item = q5Data[idx];
+  document.getElementById('ex5-q-title').textContent = item.q;
+  document.getElementById('status-5').textContent = '';
+  document.getElementById('ex5-next').style.display = 'none';
+  const box = document.getElementById('ex5-opts');
+  box.innerHTML = '';
+  item.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.innerHTML = `<span>${o.t}</span><span>⚗️</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-5');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct'); st.style.color = '#34d399';
+        st.textContent = 'מדויק! השיקוי יציב! ✨';
+        const nb = document.getElementById('ex5-next');
+        nb.textContent = cur5 < 1 ? 'לשאלה הבאה ⚗️' : 'עוברות לתרגיל 6 🍕';
+        nb.style.display = 'block';
+      } else {
+        b.classList.add('wrong'); st.style.color = '#f87171';
+        st.textContent = 'נסו שוב! חשבו מה סוג המידע שחוזר מ-input.';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+function nextEx5() {
+  if (cur5 < 1) loadEx5(1);
+  else goTab(6);
+}
+
+/* --- STAGE 6 --- */
+const ex6Opts = [
+  { t: '<span class="en-pill">pizzas = input("How many pizzas do you want? ")</span>', ok: false },
+  { t: '<span class="en-pill">pizzas = int(input("How many pizzas do you want? "))</span>', ok: true },
+  { t: '<span class="en-pill">pizzas = "3"</span>', ok: false }
+];
+function initEx6() {
+  const box = document.getElementById('ex6-opts');
+  ex6Opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.innerHTML = `<span>${o.t}</span><span>🍕</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-6');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct'); st.textContent = '';
+        document.getElementById('victory-6').style.display = 'block';
+      } else {
+        b.classList.add('wrong'); st.style.color = '#f87171';
+        st.textContent = 'אל תשכחו להמיר למספר עם int() כדי שאפשר יהיה לכפול ב-60!';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+function runSim6() {
+  const n = parseInt(document.getElementById('sim6-num').value) || 3;
+  document.getElementById('sim6-out').textContent = `Total price is: ${n * 60}`;
+}
+
+/* --- STAGE 7 --- */
+const q7Data = [
+  {
+    title: "קטע 1 מתוך 3 – מה השגיאה כאן?",
+    code: `city = Tel Aviv<br><span class="kw">print</span>(city)`,
+    hint: "🔍 שימו לב: הערך בצד ימין הוא טקסט (שם של עיר), אבל חסר לו משהו מסביב!",
+    opts: [
+      { t: 'חסרות מרכאות: <span class="en-pill">city = "Tel Aviv"</span>', ok: true },
+      { t: 'צריך להוסיף <span class="en-pill">int()</span>', ok: false },
+      { t: 'אי אפשר לכתוב רווח ב-print', ok: false }
+    ]
+  },
+  {
+    title: "קטע 2 מתוך 3 – מה השגיאה כאן?",
+    code: `score = <span class="num">50</span><br><span class="kw">print</span>(<span class="str">"Your score is:"</span> score)`,
+    hint: "🔍 בין המחרוזת לבין המשתנה בתוך הסוגריים של print חסר סימן הפרדה!",
+    opts: [
+      { t: 'חסרות מרכאות סביב score', ok: false },
+      { t: 'חסר פסיק מפריד: <span class="en-pill">print("Your score is:", score)</span>', ok: true },
+      { t: 'צריך לכתוב Score עם S גדולה', ok: false }
+    ]
+  },
+  {
+    title: "קטע 3 מתוך 3 – מה השגיאה כאן?",
+    code: `num = <span class="fn">input</span>(<span class="str">"Enter a number: "</span>)<br>double = num <span class="op">*</span> <span class="num">2</span><br><span class="kw">print</span>(double)`,
+    hint: "🔍 אם המשתמש יקליד 5, הקוד הזה ידפיס 55 במקום 10! למה?",
+    opts: [
+      { t: 'חסר <span class="en-pill">int()</span> מסביב ל-input: <span class="en-pill">num = int(input(...))</span>', ok: true },
+      { t: 'הסימן * לא עובד בפייתון', ok: false },
+      { t: 'צריך לכתוב <span class="en-pill">print("double")</span>', ok: false }
+    ]
+  }
+];
+let cur7 = 0;
+function loadEx7(idx) {
+  cur7 = idx;
+  const item = q7Data[idx];
+  document.getElementById('ex7-title').textContent = item.title;
+  document.getElementById('ex7-code').innerHTML = item.code;
+  document.getElementById('ex7-hint').innerHTML = item.hint;
+  document.getElementById('status-7').textContent = '';
+  document.getElementById('ex7-next').style.display = 'none';
+  const box = document.getElementById('ex7-opts');
+  box.innerHTML = '';
+  item.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.innerHTML = `<span>${o.t}</span><span>🔮</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-7');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct'); st.style.color = '#34d399';
+        st.textContent = 'הבאג תוקן! 10 נקודות לגריפינדור! ⚡';
+        const nb = document.getElementById('ex7-next');
+        nb.textContent = cur7 < 2 ? 'לקטע הבא 🔮' : 'עוברות לתרגיל 8 🐉';
+        nb.style.display = 'block';
+      } else {
+        b.classList.add('wrong'); st.style.color = '#f87171';
+        st.textContent = 'לא בדיוק, קראו שוב את הרמז למעלה!';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+function nextEx7() {
+  if (cur7 < 2) loadEx7(cur7 + 1);
+  else goTab(8);
+}
+
+/* --- STAGE 8 --- */
+const ex8Opts = [
+  { t: '<span class="en-pill">avg = 80 + 100 / 2</span> (תוצאה: 130)', ok: false },
+  { t: '<span class="en-pill">avg = (80 + 100) / 2</span> (תוצאה: 90)', ok: true },
+  { t: '<span class="en-pill">avg = 80 + 100 * 2</span> (תוצאה: 280)', ok: false }
+];
+function initEx8() {
+  const box = document.getElementById('ex8-opts');
+  ex8Opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.innerHTML = `<span>${o.t}</span><span>🐉</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-8');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct'); st.textContent = '';
+        document.getElementById('victory-8').style.display = 'block';
+      } else {
+        b.classList.add('wrong'); st.style.color = '#f87171';
+        st.textContent = 'בלי סוגריים המחשב מחלק קודם את 100 ב-2! הוסיפו סוגריים סביב החיבור.';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+function runSim8() {
+  const g1 = parseFloat(document.getElementById('sim8-g1').value) || 85;
+  const g2 = parseFloat(document.getElementById('sim8-g2').value) || 95;
+  document.getElementById('sim8-out').textContent = `The average is: ${(g1 + g2) / 2}`;
+}
+
+/* --- STAGE 9 --- */
+const q9Data = [
+  {
+    q: "שאלה 1: מה נמצא בתוך כוס העזר temp אחרי השורה temp = cup1?",
+    opts: [
+      { t: '<span class="en-pill">"Juice"</span>', ok: true },
+      { t: '<span class="en-pill">"Water"</span>', ok: false },
+      { t: "היא ריקה", ok: false }
+    ]
+  },
+  {
+    q: "שאלה 2: מה נמצא בתוך cup1 ובתוך cup2 בסוף התוכנית (אחרי cup2 = temp)?",
+    opts: [
+      { t: 'בשתי הכוסות יש <span class="en-pill">"Water"</span>', ok: false },
+      { t: 'ב-<span class="en-pill">cup1</span> יש <span class="en-pill">"Water"</span> וב-<span class="en-pill">cup2</span> יש <span class="en-pill">"Juice"</span>', ok: true },
+      { t: 'הן נשארו כמו בהתחלה', ok: false }
+    ]
+  }
+];
+let cur9 = 0;
+function loadEx9(idx) {
+  cur9 = idx;
+  const item = q9Data[idx];
+  document.getElementById('ex9-q-title').textContent = item.q;
+  document.getElementById('status-9').textContent = '';
+  document.getElementById('ex9-next').style.display = 'none';
+  const box = document.getElementById('ex9-opts');
+  box.innerHTML = '';
+  item.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn'; b.innerHTML = `<span>${o.t}</span><span>🏆</span>`;
+    b.onclick = () => {
+      const st = document.getElementById('status-9');
+      if (o.ok) {
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        b.classList.add('correct'); st.style.color = '#34d399';
+        st.textContent = 'מבריק! גביע הבתים של הוגוורטס שלכן! 🦁🏆';
+        const nb = document.getElementById('ex9-next');
+        nb.textContent = cur9 < 1 ? 'לשאלת הסיום 🏆' : 'סיימתן את כל 9 התרגילים! 🎉';
+        nb.style.display = 'block';
+      } else {
+        b.classList.add('wrong'); st.style.color = '#f87171';
+        st.textContent = 'עקבו שורה-שורה אחרי מה נשפך לכל כוס!';
+        setTimeout(() => b.classList.remove('wrong'), 400);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+function nextEx9() {
+  if (cur9 < 1) loadEx9(1);
+  else {
+    document.getElementById('ex9-quiz').innerHTML = `
+      <div class="victory-box" style="display:block;">
+        <h2 style="color:#fbbf24; margin-top:0;">🏆 אלופות הוגוורטס! סיימתן את כל 9 התרגילים!</h2>
+        <p style="color:#e2e8f0; line-height:1.5;">עברתן את כל דף העבודה מ-1 עד 9 בהצלחה מלאה — ממשתנים והדפסות ועד <span class="en-pill">input()</span>, <span class="en-pill">int()</span>, תיקון באגים והחלפת משתנים.<br>אתן מוכנות לגמרי לכל בוחן!</p>
+        <button class="cta-btn" onclick="goTab(0)">חזרה למסך הפתיחה 🏰</button>
+      </div>`;
+  }
+}
+
+initEx1();
+loadEx2(0);
+loadEx3(0);
+initEx4();
+loadEx5(0);
+initEx6();
+loadEx7(0);
+initEx8();
+loadEx9(0);
+</script>
+</body>
+</html>
