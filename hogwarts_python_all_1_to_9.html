@@ -6,356 +6,674 @@
 <title>הוגוורטס: מסע הפייתון המלא (תרגילים 1–9)</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Fira+Code:wght@600&display=swap" rel="stylesheet">
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg-base: #090d16;
+    --bg-card: rgba(17, 24, 39, 0.94);
+    --bg-elevated: #1e293b;
+    --bg-elevated-hover: #273549;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-active: rgba(99, 102, 241, 0.6);
+    --accent-indigo: #6366f1;
+    --accent-indigo-dark: #4f46e5;
+    --accent-purple: #a855f7;
+    --accent-gold: #f59e0b;
+    --accent-gold-light: #fbbf24;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.14);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-full: 9999px;
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
   }
+
   body {
-    font-family: 'Rubik', 'Segoe UI', sans-serif;
-    background: radial-gradient(circle at top center, #2d1438, #0f172a 75%);
-    color: #f8fafc;
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-base);
+    background-image: 
+      radial-gradient(at 50% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 65%),
+      radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(168, 85, 247, 0.06) 0px, transparent 50%);
+    color: var(--text-main);
     margin: 0;
-    padding: 12px;
+    padding: 24px 16px 40px;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: flex-start;
   }
+
   .container {
-    background: rgba(23, 28, 46, 0.94);
-    border: 2px solid rgba(251, 191, 36, 0.35);
-    border-radius: 24px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.78), 0 0 35px rgba(251, 191, 36, 0.15);
-    max-width: 740px;
+    max-width: 800px;
     width: 100%;
-    padding: 18px 14px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    padding: 24px 22px;
+    position: relative;
   }
+
+  /* WIZARD HEADER */
+  .wizard-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wizard-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .wizard-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: -0.2px;
+  }
+  .wizard-brand .spark {
+    color: var(--accent-gold-light);
+  }
+
+  .wizard-progress-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .wizard-progress-badge strong {
+    color: var(--accent-indigo);
+    font-family: 'Fira Code', monospace;
+  }
+
+  /* PROGRESS BAR */
+  .wizard-progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .wizard-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-indigo), var(--accent-purple), var(--accent-gold-light));
+    border-radius: var(--radius-full);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* STEPPER PILLS (REPLACES OLD NAV TABS) */
   .nav-tabs {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
-    margin-bottom: 18px;
-    background: #090d16;
-    padding: 6px;
-    border-radius: 16px;
-    border: 1px solid rgba(251, 191, 36, 0.25);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .tab-btn {
-    background: transparent;
-    border: none;
-    color: #94a3b8;
+    flex: 0 0 auto;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
     font-family: 'Rubik', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 9px 2px;
-    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    text-align: center;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.15);
   }
   .tab-btn.active {
-    background: linear-gradient(135deg, #b45309, #78350f);
-    color: #fef3c7;
-    border: 1px solid #fbbf24;
-    box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+    background: var(--accent-indigo);
+    color: #ffffff;
+    border-color: #818cf8;
+    box-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
   }
+  .tab-btn.completed {
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .tab-btn.completed.active {
+    background: var(--accent-indigo);
+    color: #ffffff;
+    border-color: #818cf8;
+  }
+  .tab-btn .badge-check {
+    display: inline-block;
+    font-size: 11px;
+    color: #34d399;
+    margin-right: 2px;
+  }
+
+  /* TAB PANELS */
   .tab-panel {
     display: none;
+    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .tab-panel.active {
     display: block;
-    animation: fadeIn 0.25s ease;
   }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
+
+  /* HERO / INTRO BANNER */
   .hogwarts-banner {
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 20px;
+    padding: 12px 0 6px;
   }
   .badge-gold {
-    display: inline-block;
-    background: linear-gradient(90deg, #d97706, #b45309);
-    color: #fef3c7;
-    border: 1px solid #fbbf24;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 14px;
-    border-radius: 99px;
-    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--accent-gold-light);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: var(--radius-full);
+    margin-bottom: 12px;
   }
   h1 {
-    margin: 0 0 6px 0;
-    font-size: 21px;
+    margin: 0 0 10px 0;
+    font-size: 24px;
     font-weight: 800;
-    color: #fbbf24;
-    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 4px 0 16px;
+    letter-spacing: -0.3px;
   }
   .intro-text {
-    font-size: 14px;
-    color: #e2e8f0;
-    line-height: 1.5;
-    margin-bottom: 14px;
+    font-size: 14.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 22px;
     text-align: center;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
   }
+
   .section-label {
     font-size: 13px;
-    font-weight: 800;
-    color: #94a3b8;
-    margin: 12px 0 6px 0;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 20px 0 10px 0;
   }
+
+  /* LESSON CARDS */
   .lesson-card {
-    background: rgba(15, 23, 42, 0.8);
-    border-right: 4px solid #fbbf24;
-    border-radius: 13px;
-    padding: 10px 13px;
-    margin-bottom: 8px;
-    font-size: 13.5px;
-    line-height: 1.45;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-subtle);
+    border-right: 4px solid var(--accent-gold);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: var(--transition);
+  }
+  .lesson-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.12);
   }
   .lesson-card.p2 { border-right-color: #38bdf8; }
   .lesson-card.p3 { border-right-color: #f472b6; }
   .lesson-title {
-    font-weight: 800;
-    color: #fbbf24;
-    font-size: 14.5px;
-    margin-bottom: 3px;
+    font-weight: 700;
+    color: var(--accent-gold-light);
+    font-size: 15px;
+    margin-bottom: 4px;
   }
   .lesson-card.p2 .lesson-title { color: #38bdf8; }
   .lesson-card.p3 .lesson-title { color: #f472b6; }
 
+  /* BUTTONS */
   .cta-btn {
     width: 100%;
-    margin-top: 12px;
-    background: linear-gradient(90deg, #d97706, #9333ea);
-    color: white;
-    border: 1px solid #fbbf24;
-    padding: 13px;
-    border-radius: 15px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-indigo-dark));
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 13px 20px;
+    border-radius: var(--radius-md);
     font-family: 'Rubik', sans-serif;
-    font-size: 15.5px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    transition: var(--transition);
+  }
+  .cta-btn:hover {
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45);
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .cta-btn:active {
+    transform: translateY(1px);
   }
 
-  /* Stage 1 Matching */
+  /* EXERCISE 1 MATCHING GAME */
   .game-board {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
+    margin-bottom: 12px;
   }
   .column-title {
-    font-weight: 800;
+    font-weight: 700;
     font-size: 13px;
-    color: #fbbf24;
-    margin-bottom: 8px;
+    color: var(--accent-gold-light);
+    margin-bottom: 10px;
     text-align: center;
-    background: #090d16;
-    padding: 7px 6px;
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
   }
   .card {
-    background: linear-gradient(145deg, #28334e, #1a2236);
-    border: 2px solid #475569;
-    border-radius: 14px;
-    padding: 10px 8px;
-    margin-bottom: 9px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 10px;
+    margin-bottom: 10px;
     cursor: pointer;
     font-size: 13.5px;
     font-weight: 600;
     text-align: center;
     user-select: none;
-    min-height: 68px;
+    min-height: 70px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 4px;
-    line-height: 1.3;
+    line-height: 1.35;
+    transition: var(--transition);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  .card:hover {
+    background: var(--bg-elevated-hover);
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
   }
   .card.selected {
-    background: linear-gradient(145deg, #581c87, #3b0764);
-    border-color: #fbbf24;
-    box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+    background: #312e81;
+    border-color: #818cf8;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
   }
   .card.matched {
-    background: linear-gradient(145deg, #065f46, #064e3b);
-    border-color: #34d399;
+    background: var(--success-bg);
+    border-color: var(--success);
     color: #a7f3d0;
     cursor: default;
+    transform: none;
   }
   .card.wrong {
-    background: linear-gradient(145deg, #991b1b, #7f1d1d);
-    border-color: #f87171;
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #fca5a5;
   }
+
+  /* PILLS & CODE TAGS */
   .en-pill {
     direction: ltr;
     unicode-bidi: isolate;
     display: inline-block;
     font-family: 'Fira Code', monospace;
     font-size: 12px;
-    background: #090d16;
-    color: #fbbf24;
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    padding: 2px 7px;
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--accent-gold-light);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    padding: 2px 8px;
     border-radius: 6px;
+    font-weight: 600;
   }
+
+  /* CODE CARD / TERMINAL */
   .code-card {
     direction: ltr;
     text-align: left;
-    background: #090d16;
-    border: 2px solid #334155;
-    border-radius: 14px;
-    padding: 12px 14px;
+    background: #060911;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
     font-family: 'Fira Code', monospace;
-    font-size: 13.5px;
-    line-height: 1.65;
+    font-size: 14px;
+    line-height: 1.7;
     color: #e2e8f0;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     overflow-x: auto;
+    position: relative;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
   }
-  .kw { color: #38bdf8; font-weight: bold; }
-  .fn { color: #c084fc; font-weight: bold; }
+  .code-card::before {
+    content: "● ● ●";
+    display: block;
+    color: #475569;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+  .kw { color: #38bdf8; font-weight: 600; }
+  .fn { color: #c084fc; font-weight: 600; }
   .str { color: #fbbf24; }
   .num { color: #f472b6; }
   .op { color: #34d399; }
 
+  /* HINT BOX */
   .hint-box {
-    background: rgba(147, 51, 234, 0.16);
-    border: 1px solid rgba(192, 132, 252, 0.4);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 13.5px;
-    color: #f3e8ff;
-    margin-bottom: 14px;
-    line-height: 1.45;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #e0e7ff;
+    margin-bottom: 16px;
+    line-height: 1.5;
   }
+
+  /* OPTIONS GRID & BUTTONS */
   .options-grid {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
   }
   .opt-btn {
-    background: linear-gradient(145deg, #28334e, #1a2236);
-    border: 2px solid #475569;
-    border-radius: 13px;
-    padding: 12px;
-    color: #f8fafc;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    color: var(--text-main);
     font-family: 'Rubik', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 14.5px;
+    font-weight: 500;
     text-align: right;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
+    transition: var(--transition);
+  }
+  .opt-btn:hover {
+    background: var(--bg-elevated-hover);
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
   }
   .opt-btn.correct {
-    background: linear-gradient(145deg, #065f46, #064e3b);
-    border-color: #34d399;
+    background: var(--success-bg);
+    border-color: var(--success);
     color: #a7f3d0;
   }
   .opt-btn.wrong {
-    background: linear-gradient(145deg, #991b1b, #7f1d1d);
-    border-color: #f87171;
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #fca5a5;
   }
+
+  /* STATUS BAR & CELEBRATION */
   .status-bar {
     text-align: center;
-    margin-top: 10px;
-    font-weight: 800;
+    margin-top: 14px;
+    font-weight: 700;
     font-size: 14.5px;
-    min-height: 22px;
+    min-height: 24px;
+    transition: var(--transition);
   }
   .victory-box {
     display: none;
-    margin-top: 12px;
-    background: rgba(6, 78, 59, 0.85);
-    border: 2px solid #34d399;
-    border-radius: 16px;
-    padding: 14px;
+    margin-top: 16px;
+    background: var(--success-bg);
+    border: 1px solid var(--success);
+    border-radius: var(--radius-md);
+    padding: 16px;
     text-align: center;
+    animation: fadeIn 0.3s ease;
   }
+
+  /* STEP SUB-PILLS (FOR INTERNAL QUIZ STEPS) */
   .step-pills {
     display: flex;
     justify-content: center;
-    gap: 7px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
   }
   .s-pill {
-    padding: 5px 11px;
-    border-radius: 99px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
     font-size: 12px;
-    font-weight: 800;
-    background: #1e293b;
-    color: #94a3b8;
-    border: 1px solid #334155;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
     cursor: pointer;
+    transition: var(--transition);
   }
   .s-pill.active {
-    background: #fbbf24;
+    background: var(--accent-gold-light);
     color: #090d16;
-    border-color: #fbbf24;
+    border-color: var(--accent-gold-light);
   }
+
+  /* SIMULATION BOX */
   .sim-box {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #475569;
-    border-radius: 14px;
-    padding: 12px;
-    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-top: 12px;
   }
   .sim-row {
     display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 10px;
     flex-wrap: wrap;
   }
   .sim-input {
     flex: 1;
-    min-width: 120px;
+    min-width: 130px;
     background: #090d16;
-    border: 1px solid #38bdf8;
+    border: 1px solid #334155;
     border-radius: 10px;
-    padding: 8px 10px;
+    padding: 10px 12px;
     color: #f8fafc;
     font-family: 'Rubik', sans-serif;
     font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+  }
+  .sim-input:focus {
+    border-color: var(--accent-indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
   }
   .sim-out {
     direction: ltr;
     text-align: left;
-    background: #090d16;
+    background: #060911;
     color: #34d399;
     font-family: 'Fira Code', monospace;
     font-size: 13px;
-    padding: 10px;
+    padding: 12px 14px;
     border-radius: 10px;
-    margin-top: 8px;
-    min-height: 38px;
+    margin-top: 10px;
+    min-height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    line-height: 1.5;
   }
+
+  /* WIZARD BOTTOM FOOTER CONTROLS */
+  .wizard-nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .wiz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+  }
+  .wiz-prev {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+  }
+  .wiz-prev:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .wiz-prev:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .wiz-next {
+    background: var(--accent-indigo);
+    border: 1px solid #818cf8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  }
+  .wiz-next:hover {
+    background: var(--accent-indigo-dark);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+  }
+  .wiz-step-info {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .wiz-step-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .wiz-step-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    font-family: 'Fira Code', monospace;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 12px 8px 30px; }
+    .container { padding: 18px 14px; border-radius: 18px; }
+    .game-board { grid-template-columns: 1fr; }
+    .wizard-nav-footer { flex-wrap: wrap; }
+    .wiz-step-info { order: -1; width: 100%; margin-bottom: 6px; }
+    .wiz-prev, .wiz-next { flex: 1; justify-content: center; }
+  }
+
 </style>
 </head>
 <body>
 
 <div class="container">
   <!-- TOP NAVIGATION (10 TABS IN 2 ROWS OF 5) -->
-  <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('intro', this)">🏰 פתיחה</button>
-    <button class="tab-btn" onclick="switchTab('ex1', this)">⚡ תרגיל 1</button>
-    <button class="tab-btn" onclick="switchTab('ex2', this)">🪄 תרגיל 2</button>
-    <button class="tab-btn" onclick="switchTab('ex3', this)">⏳ תרגיל 3</button>
-    <button class="tab-btn" onclick="switchTab('ex4', this)">🦉 תרגיל 4</button>
-    <button class="tab-btn" onclick="switchTab('ex5', this)">⚗️ תרגיל 5</button>
-    <button class="tab-btn" onclick="switchTab('ex6', this)">🍕 תרגיל 6</button>
-    <button class="tab-btn" onclick="switchTab('ex7', this)">🔮 תרגיל 7</button>
-    <button class="tab-btn" onclick="switchTab('ex8', this)">🐉 תרגיל 8</button>
-    <button class="tab-btn" onclick="switchTab('ex9', this)">🏆 תרגיל 9</button>
-  </div>
+  
+  <!-- WIZARD HEADER & NAVIGATION -->
+  <header class="wizard-header">
+    <div class="wizard-top-bar">
+      <div class="wizard-brand">
+        <span class="spark">✨</span>
+        <span>Hogwarts Python Academy</span>
+      </div>
+      <div class="wizard-progress-badge">
+        <span>התקדמות:</span>
+        <strong id="wiz-progress-text">0%</strong>
+      </div>
+    </div>
 
-  <!-- TAB 0: INTRO -->
+    <!-- PROGRESS BAR -->
+    <div class="wizard-progress-track">
+      <div class="wizard-progress-bar" id="wiz-progress-bar" style="width: 0%;"></div>
+    </div>
+
+    <!-- STEPPER PILLS (TABS) -->
+    <div class="nav-tabs" id="wizard-stepper" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('intro', this)" data-index="0" title="פתיחה ומבוא">🏰 פתיחה</button>
+      <button class="tab-btn" onclick="switchTab('ex1', this)" data-index="1" title="תרגיל 1: התאמת לחשים">⚡ תרגיל 1</button>
+      <button class="tab-btn" onclick="switchTab('ex2', this)" data-index="2" title="תרגיל 2: לחשים מתעתעים">🪄 תרגיל 2</button>
+      <button class="tab-btn" onclick="switchTab('ex3', this)" data-index="3" title="תרגיל 3: מונה צפיות">⏳ תרגיל 3</button>
+      <button class="tab-btn" onclick="switchTab('ex4', this)" data-index="4" title="תרגיל 4: היכרות עם input()">🦉 תרגיל 4</button>
+      <button class="tab-btn" onclick="switchTab('ex5', this)" data-index="5" title="תרגיל 5: מחשבון הגיל">⚗️ תרגיל 5</button>
+      <button class="tab-btn" onclick="switchTab('ex6', this)" data-index="6" title="תרגיל 6: מחשבון פיצות">🍕 תרגיל 6</button>
+      <button class="tab-btn" onclick="switchTab('ex7', this)" data-index="7" title="תרגיל 7: מציאת באגים">🔮 תרגיל 7</button>
+      <button class="tab-btn" onclick="switchTab('ex8', this)" data-index="8" title="תרגיל 8: ממוצע ושטח">🐉 תרגיל 8</button>
+      <button class="tab-btn" onclick="switchTab('ex9', this)" data-index="9" title="תרגיל 9: החלפת כספות">🏆 תרגיל 9</button>
+    </div>
+  </header>
+<!-- TAB 0: INTRO -->
   <div id="tab-intro" class="tab-panel active">
     <div class="hogwarts-banner">
       <div class="badge-gold">⚡ הוגוורטס • כל דף העבודה במקום אחד</div>
@@ -647,23 +965,133 @@
       <button class="cta-btn" id="ex9-next" style="display:none;" onclick="nextEx9()">לשאלה הבאה 🏆</button>
     </div>
   </div>
+
+  <!-- WIZARD STEPPER FOOTER -->
+  <div class="wizard-nav-footer">
+    <button class="wiz-btn wiz-prev" id="wiz-prev-btn" onclick="wizardPrev()" disabled>
+      <span>←</span> שלב קודם
+    </button>
+    <div class="wiz-step-info">
+      <span class="wiz-step-label" id="wiz-step-label">מסע הפייתון השלם</span>
+      <span class="wiz-step-count" id="wiz-step-count">מבוא • שלב 0 מתוך 9</span>
+    </div>
+    <button class="wiz-btn wiz-next" id="wiz-next-btn" onclick="wizardNext()">
+      שלב הבא <span>→</span>
+    </button>
+  </div>
 </div>
 
 <script>
+
 const tabIds = ['intro', 'ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex9'];
+const stepTitles = [
+  'מסע הפייתון השלם (פתיחה ומבוא)',
+  'תרגיל 1: התאמת לחשים לכספות (משתנים והדפסה)',
+  'תרגיל 2: לחשים מתעתעים (שאלות רב-ברירה)',
+  'תרגיל 3: מחולל הזמן (מונה צפיות והשמה דורסת)',
+  'תרגיל 4: כובע המיון (היכרות עם input())',
+  'תרגיל 5: מלכודת המילים (מחשבון גיל והמרת int)',
+  'תרגיל 6: משתה הפיצות (מחשבון עלות וחישובים)',
+  'תרגיל 7: תיקון שיקויים (איתור באגים בקוד)',
+  'תרגיל 8: מחשבון שטח וממוצע ציונים',
+  'תרגיל 9: גמר גביע הקוסמים (חידת החלפת כספות)'
+];
+
+let curTabIndex = 0;
+const completedSteps = new Set();
+
+function updateWizardUI(idx) {
+  curTabIndex = idx;
+  const total = 9;
+  const pct = Math.round((idx / total) * 100);
+  
+  const progBar = document.getElementById('wiz-progress-bar');
+  const progText = document.getElementById('wiz-progress-text');
+  const stepLabel = document.getElementById('wiz-step-label');
+  const stepCount = document.getElementById('wiz-step-count');
+  const prevBtn = document.getElementById('wiz-prev-btn');
+  const nextBtn = document.getElementById('wiz-next-btn');
+  
+  if (progBar) progBar.style.width = pct + '%';
+  if (progText) progText.textContent = pct + '%';
+  if (stepLabel) stepLabel.textContent = stepTitles[idx] || '';
+  if (stepCount) {
+    stepCount.textContent = idx === 0 ? 'מבוא • שלב 0 מתוך 9' : `שלב ${idx} מתוך ${total}`;
+  }
+  
+  if (prevBtn) {
+    prevBtn.disabled = (idx === 0);
+  }
+  if (nextBtn) {
+    if (idx === total) {
+      nextBtn.innerHTML = 'סיום וחגיגה 🏆';
+    } else if (idx === 0) {
+      nextBtn.innerHTML = 'מתחילים בתרגיל 1 <span>⚡</span>';
+    } else {
+      nextBtn.innerHTML = 'שלב הבא <span>→</span>';
+    }
+  }
+
+  const btns = document.querySelectorAll('.tab-btn');
+  if (btns[idx]) {
+    btns[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+}
+
+function markStepCompleted(idx) {
+  completedSteps.add(idx);
+  const btns = document.querySelectorAll('.tab-btn');
+  if (btns[idx] && !btns[idx].classList.contains('completed')) {
+    btns[idx].classList.add('completed');
+    if (!btns[idx].querySelector('.badge-check')) {
+      const check = document.createElement('span');
+      check.className = 'badge-check';
+      check.textContent = '✓ ';
+      btns[idx].prepend(check);
+    }
+  }
+}
+
+function wizardPrev() {
+  if (curTabIndex > 0) {
+    goTab(curTabIndex - 1);
+  }
+}
+
+function wizardNext() {
+  if (curTabIndex < tabIds.length - 1) {
+    goTab(curTabIndex + 1);
+  } else {
+    const v = document.getElementById('victory-8') || document.getElementById('ex9-quiz');
+    if (v) v.scrollIntoView({ behavior: 'smooth' });
+  }
+}
 
 function switchTab(tabId, btnEl) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tabId).classList.add('active');
-  if (btnEl) btnEl.classList.add('active');
+  
+  const panel = document.getElementById('tab-' + tabId);
+  if (panel) panel.classList.add('active');
+  
+  let idx = tabIds.indexOf(tabId);
+  if (idx === -1) idx = 0;
+  
+  const btns = document.querySelectorAll('.tab-btn');
+  if (btns[idx]) btns[idx].classList.add('active');
+  else if (btnEl) btnEl.classList.add('active');
+  
+  updateWizardUI(idx);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function goTab(idx) {
-  const btns = document.querySelectorAll('.tab-btn');
-  switchTab(tabIds[idx], btns[idx]);
+  if (idx >= 0 && idx < tabIds.length) {
+    const btns = document.querySelectorAll('.tab-btn');
+    switchTab(tabIds[idx], btns[idx]);
+  }
 }
+
 
 /* --- STAGE 1 --- */
 const pairs1 = [
@@ -709,7 +1137,7 @@ function pick1(el, type) {
       st.style.color = '#34d399'; st.textContent = 'לחש מדויק! ⚡';
       if (matched1 === pairs1.length) {
         st.textContent = '';
-        document.getElementById('victory-1').style.display = 'block';
+        document.getElementById('victory-1').style.display = 'block'; markStepCompleted(1);
       }
     } else {
       const a = selT, b = selD;
@@ -808,7 +1236,7 @@ function loadEx2(idx) {
 
 function nextEx2() {
   if (cur2 < 3) loadEx2(cur2 + 1);
-  else goTab(3);
+  else { markStepCompleted(2); goTab(3); }
 }
 
 /* --- STAGE 3 --- */
@@ -865,7 +1293,7 @@ function loadEx3(idx) {
 
 function nextEx3() {
   if (cur3 < 3) loadEx3(cur3 + 1);
-  else goTab(4);
+  else { markStepCompleted(3); goTab(4); }
 }
 
 /* --- STAGE 4 --- */
@@ -884,7 +1312,7 @@ function initEx4() {
       if (o.ok) {
         box.querySelectorAll('button').forEach(x => x.disabled = true);
         b.classList.add('correct'); st.textContent = '';
-        document.getElementById('victory-4').style.display = 'block';
+        document.getElementById('victory-4').style.display = 'block'; markStepCompleted(4);
       } else {
         b.classList.add('wrong'); st.style.color = '#f87171';
         st.textContent = 'זכרו: שומרים את input בתוך משתנה בלי מרכאות על שם המשתנה!';
@@ -951,7 +1379,7 @@ function loadEx5(idx) {
 }
 function nextEx5() {
   if (cur5 < 1) loadEx5(1);
-  else goTab(6);
+  else { markStepCompleted(5); goTab(6); }
 }
 
 /* --- STAGE 6 --- */
@@ -970,7 +1398,7 @@ function initEx6() {
       if (o.ok) {
         box.querySelectorAll('button').forEach(x => x.disabled = true);
         b.classList.add('correct'); st.textContent = '';
-        document.getElementById('victory-6').style.display = 'block';
+        document.getElementById('victory-6').style.display = 'block'; markStepCompleted(6);
       } else {
         b.classList.add('wrong'); st.style.color = '#f87171';
         st.textContent = 'אל תשכחו להמיר למספר עם int() כדי שאפשר יהיה לכפול ב-60!';
@@ -1052,7 +1480,7 @@ function loadEx7(idx) {
 }
 function nextEx7() {
   if (cur7 < 2) loadEx7(cur7 + 1);
-  else goTab(8);
+  else { markStepCompleted(7); goTab(8); }
 }
 
 /* --- STAGE 8 --- */
@@ -1071,7 +1499,7 @@ function initEx8() {
       if (o.ok) {
         box.querySelectorAll('button').forEach(x => x.disabled = true);
         b.classList.add('correct'); st.textContent = '';
-        document.getElementById('victory-8').style.display = 'block';
+        document.getElementById('victory-8').style.display = 'block'; markStepCompleted(8);
       } else {
         b.classList.add('wrong'); st.style.color = '#f87171';
         st.textContent = 'בלי סוגריים המחשב מחלק קודם את 100 ב-2! הוסיפו סוגריים סביב החיבור.';
@@ -1139,6 +1567,7 @@ function loadEx9(idx) {
 function nextEx9() {
   if (cur9 < 1) loadEx9(1);
   else {
+    markStepCompleted(9);
     document.getElementById('ex9-quiz').innerHTML = `
       <div class="victory-box" style="display:block;">
         <h2 style="color:#fbbf24; margin-top:0;">🏆 אלופות הוגוורטס! סיימתן את כל 9 התרגילים!</h2>
@@ -1148,15 +1577,14 @@ function nextEx9() {
   }
 }
 
-initEx1();
-loadEx2(0);
-loadEx3(0);
-initEx4();
-loadEx5(0);
-initEx6();
-loadEx7(0);
-initEx8();
-loadEx9(0);
+
+// Initialize Wizard on load
+window.addEventListener('DOMContentLoaded', () => {
+  updateWizardUI(0);
+});
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  updateWizardUI(0);
+}
 </script>
 </body>
 </html>
