@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>הוגוורטס: מסע הפייתון המלא (תרגילים 1–9)</title>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Fira+Code:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&amp;family=Fira+Code:wght@600&amp;display=swap" rel="stylesheet"/>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap');
 
@@ -386,36 +387,115 @@
   }
 
   /* CODE CARD / TERMINAL */
+  /* PYTHON IDE / CODE WINDOW */
+  .py-editor {
+    background: #080c14;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    direction: ltr;
+    text-align: left;
+  }
+  .py-editor-header {
+    background: #0f172a;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    user-select: none;
+  }
+  .py-editor-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .py-editor-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .py-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .py-dot-red { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.4); }
+  .py-dot-yellow { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.4); }
+  .py-dot-green { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.4); }
+  .py-editor-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .py-icon {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .py-badge {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .py-copy-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+  .py-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .py-copy-btn.copied {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.4);
+  }
   .code-card {
     direction: ltr;
     text-align: left;
-    background: #060911;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-md);
-    padding: 16px 18px;
-    font-family: 'Fira Code', monospace;
-    font-size: 14px;
-    line-height: 1.7;
-    color: #e2e8f0;
-    margin-bottom: 14px;
+    background: #080c14;
+    border: none;
+    border-left: 3px solid rgba(56, 189, 248, 0.5);
+    border-radius: 0;
+    padding: 18px 20px;
+    font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #f1f5f9;
+    margin: 0;
     overflow-x: auto;
-    position: relative;
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.3px;
   }
-  .code-card::before {
-    content: "● ● ●";
-    display: block;
-    color: #475569;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-    opacity: 0.7;
-  }
-  .kw { color: #38bdf8; font-weight: 600; }
-  .fn { color: #c084fc; font-weight: 600; }
-  .str { color: #fbbf24; }
-  .num { color: #f472b6; }
-  .op { color: #34d399; }
+  .kw { color: #38bdf8 !important; font-weight: 600; }
+  .fn { color: #c084fc !important; font-weight: 600; }
+  .str { color: #4ade80 !important; }
+  .num { color: #fb923c !important; font-weight: 600; }
+  .op { color: #f43f5e !important; }
+  .comm, .comment { color: #94a3b8 !important; font-style: italic; }
 
   /* HINT BOX */
   .hint-box {
@@ -637,350 +717,484 @@
 </style>
 </head>
 <body>
-
 <div class="container">
-  <!-- TOP NAVIGATION (10 TABS IN 2 ROWS OF 5) -->
-  
-  <!-- WIZARD HEADER & NAVIGATION -->
-  <header class="wizard-header">
-    <div class="wizard-top-bar">
-      <div class="wizard-brand">
-        <span class="spark">✨</span>
-        <span>Hogwarts Python Academy</span>
-      </div>
-      <div class="wizard-progress-badge">
-        <span>התקדמות:</span>
-        <strong id="wiz-progress-text">0%</strong>
-      </div>
-    </div>
-
-    <!-- PROGRESS BAR -->
-    <div class="wizard-progress-track">
-      <div class="wizard-progress-bar" id="wiz-progress-bar" style="width: 0%;"></div>
-    </div>
-
-    <!-- STEPPER PILLS (TABS) -->
-    <div class="nav-tabs" id="wizard-stepper" role="tablist">
-      <button class="tab-btn active" onclick="switchTab('intro', this)" data-index="0" title="פתיחה ומבוא">🏰 פתיחה</button>
-      <button class="tab-btn" onclick="switchTab('ex1', this)" data-index="1" title="תרגיל 1: התאמת לחשים">⚡ תרגיל 1</button>
-      <button class="tab-btn" onclick="switchTab('ex2', this)" data-index="2" title="תרגיל 2: לחשים מתעתעים">🪄 תרגיל 2</button>
-      <button class="tab-btn" onclick="switchTab('ex3', this)" data-index="3" title="תרגיל 3: מונה צפיות">⏳ תרגיל 3</button>
-      <button class="tab-btn" onclick="switchTab('ex4', this)" data-index="4" title="תרגיל 4: היכרות עם input()">🦉 תרגיל 4</button>
-      <button class="tab-btn" onclick="switchTab('ex5', this)" data-index="5" title="תרגיל 5: מחשבון הגיל">⚗️ תרגיל 5</button>
-      <button class="tab-btn" onclick="switchTab('ex6', this)" data-index="6" title="תרגיל 6: מחשבון פיצות">🍕 תרגיל 6</button>
-      <button class="tab-btn" onclick="switchTab('ex7', this)" data-index="7" title="תרגיל 7: מציאת באגים">🔮 תרגיל 7</button>
-      <button class="tab-btn" onclick="switchTab('ex8', this)" data-index="8" title="תרגיל 8: ממוצע ושטח">🐉 תרגיל 8</button>
-      <button class="tab-btn" onclick="switchTab('ex9', this)" data-index="9" title="תרגיל 9: החלפת כספות">🏆 תרגיל 9</button>
-    </div>
-  </header>
+<!-- TOP NAVIGATION (10 TABS IN 2 ROWS OF 5) -->
+<!-- WIZARD HEADER & NAVIGATION -->
+<header class="wizard-header">
+<div class="wizard-top-bar">
+<div class="wizard-brand">
+<span class="spark">✨</span>
+<span>Hogwarts Python Academy</span>
+</div>
+<div class="wizard-progress-badge">
+<span>התקדמות:</span>
+<strong id="wiz-progress-text">0%</strong>
+</div>
+</div>
+<!-- PROGRESS BAR -->
+<div class="wizard-progress-track">
+<div class="wizard-progress-bar" id="wiz-progress-bar" style="width: 0%;"></div>
+</div>
+<!-- STEPPER PILLS (TABS) -->
+<div class="nav-tabs" id="wizard-stepper" role="tablist">
+<button class="tab-btn active" data-index="0" onclick="switchTab('intro', this)" title="פתיחה ומבוא">🏰 פתיחה</button>
+<button class="tab-btn" data-index="1" onclick="switchTab('ex1', this)" title="תרגיל 1: התאמת לחשים">⚡ תרגיל 1</button>
+<button class="tab-btn" data-index="2" onclick="switchTab('ex2', this)" title="תרגיל 2: לחשים מתעתעים">🪄 תרגיל 2</button>
+<button class="tab-btn" data-index="3" onclick="switchTab('ex3', this)" title="תרגיל 3: מונה צפיות">⏳ תרגיל 3</button>
+<button class="tab-btn" data-index="4" onclick="switchTab('ex4', this)" title="תרגיל 4: היכרות עם input()">🦉 תרגיל 4</button>
+<button class="tab-btn" data-index="5" onclick="switchTab('ex5', this)" title="תרגיל 5: מחשבון הגיל">⚗️ תרגיל 5</button>
+<button class="tab-btn" data-index="6" onclick="switchTab('ex6', this)" title="תרגיל 6: מחשבון פיצות">🍕 תרגיל 6</button>
+<button class="tab-btn" data-index="7" onclick="switchTab('ex7', this)" title="תרגיל 7: מציאת באגים">🔮 תרגיל 7</button>
+<button class="tab-btn" data-index="8" onclick="switchTab('ex8', this)" title="תרגיל 8: ממוצע ושטח">🐉 תרגיל 8</button>
+<button class="tab-btn" data-index="9" onclick="switchTab('ex9', this)" title="תרגיל 9: החלפת כספות">🏆 תרגיל 9</button>
+</div>
+</header>
 <!-- TAB 0: INTRO -->
-  <div id="tab-intro" class="tab-panel active">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">⚡ הוגוורטס • כל דף העבודה במקום אחד</div>
-      <h1>מסע הפייתון השלם (תרגילים 1–9)</h1>
-    </div>
-    <p class="intro-text">
+<div class="tab-panel active" id="tab-intro">
+<div class="hogwarts-banner">
+<div class="badge-gold">⚡ הוגוורטס • כל דף העבודה במקום אחד</div>
+<h1>מסע הפייתון השלם (תרגילים 1–9)</h1>
+</div>
+<p class="intro-text">
       המחשב הוא כמו שוליה צעיר בהוגוורטס: הוא יעשה <b>בדיוק</b> את הלחש שתטילו עליו, אבל אם תטעו באות אחת או תוותרו על מרכאות — הקדרה תתפוצץ!
     </p>
-    
-    <div class="section-label">חלק א׳ – כספות ולחשים בסיסיים (1–3)</div>
-    <div class="lesson-card">
-      <div class="lesson-title">⚡ תרגיל 1 – כספות בגרינגוטס</div>
+<div class="section-label">חלק א׳ – כספות ולחשים בסיסיים (1–3)</div>
+<div class="lesson-card">
+<div class="lesson-title">⚡ תרגיל 1 – כספות בגרינגוטס</div>
       פתיחת כספת בזיכרון (<b>משתנה</b>), הדבקת שם והפקדת מספרים או מילים במרכאות (<span class="en-pill">"..."</span>).
     </div>
-    <div class="lesson-card">
-      <div class="lesson-title">🪄 תרגיל 2 – לחשים מתעתעים</div>
+<div class="lesson-card">
+<div class="lesson-title">🪄 תרגיל 2 – לחשים מתעתעים</div>
       ההבדל בין שם הכספת למילה במרכאות, כישוף הכפלת מילים, ודבק מגע (<span class="en-pill">+</span>) מול פסיק מנומס (<span class="en-pill">,</span>).
     </div>
-    <div class="lesson-card">
-      <div class="lesson-title">⏳ תרגיל 3 – מחולל הזמן</div>
+<div class="lesson-card">
+<div class="lesson-title">⏳ תרגיל 3 – מחולל הזמן</div>
       מעקב אחרי כספת שהתוכן שלה מתעדכן ונדרס בכל שורה מחדש.
     </div>
-
-    <div class="section-label">חלק ב׳ – קליטת נתונים מהמשתמש וחישובים (4–7)</div>
-    <div class="lesson-card p2">
-      <div class="lesson-title">🦉 תרגיל 4 – כובע המיון (<span class="en-pill">input</span>)</div>
+<div class="section-label">חלק ב׳ – קליטת נתונים מהמשתמש וחישובים (4–7)</div>
+<div class="lesson-card p2">
+<div class="lesson-title">🦉 תרגיל 4 – כובע המיון (<span class="en-pill">input</span>)</div>
       שואלים את המשתמש שאלות בעזרת <span class="en-pill">input()</span> ושומרים את תשובותיו.
     </div>
-    <div class="lesson-card p2">
-      <div class="lesson-title">⚗️ תרגיל 5 – מלכודת המילים (<span class="en-pill">int(input())</span>)</div>
+<div class="lesson-card p2">
+<div class="lesson-title">⚗️ תרגיל 5 – מלכודת המילים (<span class="en-pill">int(input())</span>)</div>
       המרת קלט למספר שלם בעזרת <span class="en-pill">int()</span> כדי שאפשר יהיה לעשות איתו חשבון.
     </div>
-    <div class="lesson-card p2">
-      <div class="lesson-title">🍕 תרגיל 6 – משתה הפיצות</div>
+<div class="lesson-card p2">
+<div class="lesson-title">🍕 תרגיל 6 – משתה הפיצות</div>
       מחשבון אמיתי שמחשב עלות הזמנת פיצות (60 ש"ח למגש).
     </div>
-    <div class="lesson-card p2">
-      <div class="lesson-title">🔮 תרגיל 7 – תיקון שיקויים שבורים</div>
+<div class="lesson-card p2">
+<div class="lesson-title">🔮 תרגיל 7 – תיקון שיקויים שבורים</div>
       מציאת 3 באגים נפוצים בקוד ותיקונם.
     </div>
-
-    <div class="section-label">חלק ג׳ – אתגרי הבוס המסכמים (8–9)</div>
-    <div class="lesson-card p3">
-      <div class="lesson-title">🐉 תרגיל 8 – מחשבון שטח וממוצע</div>
+<div class="section-label">חלק ג׳ – אתגרי הבוס המסכמים (8–9)</div>
+<div class="lesson-card p3">
+<div class="lesson-title">🐉 תרגיל 8 – מחשבון שטח וממוצע</div>
       קליטת מספרים, חישוב שטח מלבן וממוצע ציונים עם סוגריים.
     </div>
-    <div class="lesson-card p3">
-      <div class="lesson-title">🏆 תרגיל 9 – גמר גביע הקוסמים (החלפת כספות)</div>
+<div class="lesson-card p3">
+<div class="lesson-title">🏆 תרגיל 9 – גמר גביע הקוסמים (החלפת כספות)</div>
       האתגר הגדול: איך מחליפים תוכן בין שתי כספות בעזרת כספת עזר!
     </div>
-
-    <button class="cta-btn" onclick="goTab(1)">מתחילות בתרגיל 1 ⚡</button>
-  </div>
-
-  <!-- TAB 1: EX 1 -->
-  <div id="tab-ex1" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">⚡ תרגיל 1 • כספות גרינגוטס</div>
-      <h1>התאימו את הלחש לכספת</h1>
-    </div>
-    <div class="game-board">
-      <div>
-        <div class="column-title">🧙‍♂️ מושג בהוגוורטס</div>
-        <div id="terms-col"></div>
-      </div>
-      <div>
-        <div class="column-title">📜 הקוד בתרגיל 1</div>
-        <div id="defs-col"></div>
-      </div>
-    </div>
-    <div class="status-bar" id="status-1"></div>
-    <div class="victory-box" id="victory-1">
-      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 הכספת נפתחה! הנה הקוד לתרגיל 1:</h3>
-      <div class="code-card">
-        name = <span class="str">"Clarissa"</span><br>
-        age = <span class="num">12</span><br>
-        <span class="kw">print</span>(<span class="str">"My name is:"</span>, name)<br>
-        <span class="kw">print</span>(<span class="str">"My age is:"</span>, age)
-      </div>
-      <button class="cta-btn" onclick="goTab(2)">המשיכו לתרגיל 2 🪄</button>
-    </div>
-  </div>
-
-  <!-- TAB 2: EX 2 -->
-  <div id="tab-ex2" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">🪄 תרגיל 2 • לחשים מתעתעים</div>
-      <h1 id="ex2-title">סעיף א'</h1>
-    </div>
-    <div class="step-pills" id="ex2-pills">
-      <button class="s-pill active" onclick="loadEx2(0)">סעיף א'</button>
-      <button class="s-pill" onclick="loadEx2(1)">סעיף ב'</button>
-      <button class="s-pill" onclick="loadEx2(2)">סעיף ג'</button>
-      <button class="s-pill" onclick="loadEx2(3)">סעיף ד'</button>
-    </div>
-    <div class="code-card" id="ex2-code"></div>
-    <div class="hint-box" id="ex2-hint"></div>
-    <div class="options-grid" id="ex2-opts"></div>
-    <div class="status-bar" id="status-2"></div>
-    <button class="cta-btn" id="ex2-next" style="display:none;" onclick="nextEx2()">לסעיף הבא 🪄</button>
-  </div>
-
-  <!-- TAB 3: EX 3 -->
-  <div id="tab-ex3" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">⏳ תרגיל 3 • מחולל הזמן</div>
-      <h1>מונה הצפיות (השמה דורסת)</h1>
-    </div>
-    <div class="code-card">
-      views = <span class="num">10</span><br>
-      views = views <span class="op">+</span> <span class="num">5</span><br>
-      views = views <span class="op">-</span> <span class="num">3</span><br>
-      <span class="kw">print</span>(<span class="str">"Current views:"</span>, views)<br>
-      views = <span class="num">100</span><br>
-      <span class="kw">print</span>(<span class="str">"Viral views:"</span>, views)
-    </div>
-    <div class="hint-box">
+<button class="cta-btn" onclick="goTab(1)">מתחילות בתרגיל 1 ⚡</button>
+</div>
+<!-- TAB 1: EX 1 -->
+<div class="tab-panel" id="tab-ex1">
+<div class="hogwarts-banner">
+<div class="badge-gold">⚡ תרגיל 1 • כספות גרינגוטס</div>
+<h1>התאימו את הלחש לכספת</h1>
+</div>
+<div class="game-board">
+<div>
+<div class="column-title">🧙‍♂️ מושג בהוגוורטס</div>
+<div id="terms-col"></div>
+</div>
+<div>
+<div class="column-title">📜 הקוד בתרגיל 1</div>
+<div id="defs-col"></div>
+</div>
+</div>
+<div class="status-bar" id="status-1"></div>
+<div class="victory-box" id="victory-1">
+<h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 הכספת נפתחה! הנה הקוד לתרגיל 1:</h3>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex1_vault_unlock.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+        name = <span class="str">"Clarissa"</span><br/>
+        age = <span class="num">12</span><br/>
+<span class="kw">print</span>(<span class="str">"My name is:"</span>, name)<br/>
+<span class="kw">print</span>(<span class="str">"My age is:"</span>, age)
+      </div></div>
+<button class="cta-btn" onclick="goTab(2)">המשיכו לתרגיל 2 🪄</button>
+</div>
+</div>
+<!-- TAB 2: EX 2 -->
+<div class="tab-panel" id="tab-ex2">
+<div class="hogwarts-banner">
+<div class="badge-gold">🪄 תרגיל 2 • לחשים מתעתעים</div>
+<h1 id="ex2-title">סעיף א'</h1>
+</div>
+<div class="step-pills" id="ex2-pills">
+<button class="s-pill active" onclick="loadEx2(0)">סעיף א'</button>
+<button class="s-pill" onclick="loadEx2(1)">סעיף ב'</button>
+<button class="s-pill" onclick="loadEx2(2)">סעיף ג'</button>
+<button class="s-pill" onclick="loadEx2(3)">סעיף ד'</button>
+</div>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex2_variables_quiz.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card" id="ex2-code"></div></div>
+<div class="hint-box" id="ex2-hint"></div>
+<div class="options-grid" id="ex2-opts"></div>
+<div class="status-bar" id="status-2"></div>
+<button class="cta-btn" id="ex2-next" onclick="nextEx2()" style="display:none;">לסעיף הבא 🪄</button>
+</div>
+<!-- TAB 3: EX 3 -->
+<div class="tab-panel" id="tab-ex3">
+<div class="hogwarts-banner">
+<div class="badge-gold">⏳ תרגיל 3 • מחולל הזמן</div>
+<h1>מונה הצפיות (השמה דורסת)</h1>
+</div>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex3_views_counter.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+      views = <span class="num">10</span><br/>
+      views = views <span class="op">+</span> <span class="num">5</span><br/>
+      views = views <span class="op">-</span> <span class="num">3</span><br/>
+<span class="kw">print</span>(<span class="str">"Current views:"</span>, views)<br/>
+      views = <span class="num">100</span><br/>
+<span class="kw">print</span>(<span class="str">"Viral views:"</span>, views)
+    </div></div>
+<div class="hint-box">
       ⏳ <b>סוד מחולל הזמן:</b> בכל שורה שבה כותבים <span class="en-pill">views = ...</span>, התוכן הישן בכספת נמחק ומוחלף בערך החדש!
     </div>
-    <div id="ex3-quiz">
-      <div class="lesson-title" id="ex3-q-title" style="text-align:center; margin-bottom:10px;"></div>
-      <div class="options-grid" id="ex3-opts"></div>
-      <div class="status-bar" id="status-3"></div>
-      <button class="cta-btn" id="ex3-next" style="display:none;" onclick="nextEx3()">לשאלה הבאה ⏳</button>
-    </div>
-  </div>
-
-  <!-- TAB 4: EX 4 -->
-  <div id="tab-ex4" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">🦉 תרגיל 4 • כובע המיון</div>
-      <h1>היכרות אישית עם <span class="en-pill">input()</span></h1>
-    </div>
-    <div class="hint-box">
+<div id="ex3-quiz">
+<div class="lesson-title" id="ex3-q-title" style="text-align:center; margin-bottom:10px;"></div>
+<div class="options-grid" id="ex3-opts"></div>
+<div class="status-bar" id="status-3"></div>
+<button class="cta-btn" id="ex3-next" onclick="nextEx3()" style="display:none;">לשאלה הבאה ⏳</button>
+</div>
+</div>
+<!-- TAB 4: EX 4 -->
+<div class="tab-panel" id="tab-ex4">
+<div class="hogwarts-banner">
+<div class="badge-gold">🦉 תרגיל 4 • כובע המיון</div>
+<h1>היכרות אישית עם <span class="en-pill">input()</span></h1>
+</div>
+<div class="hint-box">
       🦉 <b>סוד הקסם:</b> הפקודה <span class="en-pill">input("שאלה")</span> עוצרת את התוכנית, מציגה שאלה למשתמש, ושומרת את מה שהוא הקליד בתוך הכספת!
     </div>
-    <div id="ex4-quiz">
-      <div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזה קוד שואל שם ותחביב ומדפיס בדיוק כמו בדף?</div>
-      <div class="options-grid" id="ex4-opts"></div>
-      <div class="status-bar" id="status-4"></div>
-    </div>
-    <div class="victory-box" id="victory-4">
-      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 בול! הנה הקוד המלא של תרגיל 4 להרצה:</h3>
-      <div class="code-card">
-        user_name = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)<br>
-        hobby = <span class="fn">input</span>(<span class="str">"What is your hobby? "</span>)<br>
-        <span class="kw">print</span>(<span class="str">"Nice to meet you"</span>, user_name)<br>
-        <span class="kw">print</span>(<span class="str">"I also like"</span>, hobby, <span class="str">"!"</span>)
-      </div>
-      <div class="sim-box">
-        <div style="font-size:13px; color:#bae6fd; margin-bottom:6px;">נסו בעצמכן כאן:</div>
-        <div class="sim-row">
-          <input class="sim-input" id="sim4-name" placeholder="שם (למשל Dana)">
-          <input class="sim-input" id="sim4-hobby" placeholder="תחביב (למשל Coding)">
-        </div>
-        <button class="cta-btn" style="margin-top:4px; padding:9px;" onclick="runSim4()">הריצו סימולציה ▶️</button>
-        <div class="sim-out" id="sim4-out">הפלט יופיע כאן...</div>
-      </div>
-      <button class="cta-btn" onclick="goTab(5)">לתרגיל 5 ⚗️</button>
-    </div>
-  </div>
-
-  <!-- TAB 5: EX 5 -->
-  <div id="tab-ex5" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">⚗️ תרגיל 5 • מלכודת המילים</div>
-      <h1>מחשבון הגיל: למה חייבים <span class="en-pill">int()</span>?</h1>
-    </div>
-    <div class="code-card">
-      age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"How old are you? "</span>))<br>
-      future_age = age <span class="op">+</span> <span class="num">10</span><br>
-      <span class="kw">print</span>(<span class="str">"In 10 years, you will be:"</span>, future_age)
-    </div>
-    <div class="hint-box">
+<div id="ex4-quiz">
+<div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזה קוד שואל שם ותחביב ומדפיס בדיוק כמו בדף?</div>
+<div class="options-grid" id="ex4-opts"></div>
+<div class="status-bar" id="status-4"></div>
+</div>
+<div class="victory-box" id="victory-4">
+<h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 בול! הנה הקוד המלא של תרגיל 4 להרצה:</h3>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex4_sorting_hat.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+        user_name = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)<br/>
+        hobby = <span class="fn">input</span>(<span class="str">"What is your hobby? "</span>)<br/>
+<span class="kw">print</span>(<span class="str">"Nice to meet you"</span>, user_name)<br/>
+<span class="kw">print</span>(<span class="str">"I also like"</span>, hobby, <span class="str">"!"</span>)
+      </div></div>
+<div class="sim-box">
+<div style="font-size:13px; color:#bae6fd; margin-bottom:6px;">נסו בעצמכן כאן:</div>
+<div class="sim-row">
+<input class="sim-input" id="sim4-name" placeholder="שם (למשל Dana)"/>
+<input class="sim-input" id="sim4-hobby" placeholder="תחביב (למשל Coding)"/>
+</div>
+<button class="cta-btn" onclick="runSim4()" style="margin-top:4px; padding:9px;">הריצו סימולציה ▶️</button>
+<div class="sim-out" id="sim4-out">הפלט יופיע כאן...</div>
+</div>
+<button class="cta-btn" onclick="goTab(5)">לתרגיל 5 ⚗️</button>
+</div>
+</div>
+<!-- TAB 5: EX 5 -->
+<div class="tab-panel" id="tab-ex5">
+<div class="hogwarts-banner">
+<div class="badge-gold">⚗️ תרגיל 5 • מלכודת המילים</div>
+<h1>מחשבון הגיל: למה חייבים <span class="en-pill">int()</span>?</h1>
+</div>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex5_age_calculator.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+      age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"How old are you? "</span>))<br/>
+      future_age = age <span class="op">+</span> <span class="num">10</span><br/>
+<span class="kw">print</span>(<span class="str">"In 10 years, you will be:"</span>, future_age)
+    </div></div>
+<div class="hint-box">
       ⚗️ <b>סוד הקסם:</b> הפקודה <span class="en-pill">input()</span> תמיד מביאה מילה (String)! בלי העטיפה של <span class="en-pill">int(...)</span> המחשב ינסה לחבר מילה למספר ויתפוצץ.
     </div>
-    <div id="ex5-quiz">
-      <div class="lesson-title" id="ex5-q-title" style="text-align:center; margin-bottom:10px;"></div>
-      <div class="options-grid" id="ex5-opts"></div>
-      <div class="status-bar" id="status-5"></div>
-      <button class="cta-btn" id="ex5-next" style="display:none;" onclick="nextEx5()">לשאלה הבאה ⚗️</button>
-    </div>
-  </div>
-
-  <!-- TAB 6: EX 6 -->
-  <div id="tab-ex6" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">🍕 תרגיל 6 • משתה הפיצות</div>
-      <h1>בניית מחשבון הפיצות</h1>
-    </div>
-    <div class="hint-box">
+<div id="ex5-quiz">
+<div class="lesson-title" id="ex5-q-title" style="text-align:center; margin-bottom:10px;"></div>
+<div class="options-grid" id="ex5-opts"></div>
+<div class="status-bar" id="status-5"></div>
+<button class="cta-btn" id="ex5-next" onclick="nextEx5()" style="display:none;">לשאלה הבאה ⚗️</button>
+</div>
+</div>
+<!-- TAB 6: EX 6 -->
+<div class="tab-panel" id="tab-ex6">
+<div class="hogwarts-banner">
+<div class="badge-gold">🍕 תרגיל 6 • משתה הפיצות</div>
+<h1>בניית מחשבון הפיצות</h1>
+</div>
+<div class="hint-box">
       🍕 <b>המשימה:</b> כל מגש פיצה עולה <b>60 ש"ח</b>. צריך לקלוט כמה פיצות המשתמש רוצה (כמספר שלם!), לחשב סה"כ ולהדפיס.
     </div>
-    <div id="ex6-quiz">
-      <div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזו שורה קולטת את כמות הפיצות בצורה נכונה לחישוב?</div>
-      <div class="options-grid" id="ex6-opts"></div>
-      <div class="status-bar" id="status-6"></div>
-    </div>
-    <div class="victory-box" id="victory-6">
-      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 מעולה! הנה הקוד השלם של תרגיל 6:</h3>
-      <div class="code-card">
-        pizzas = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"How many pizzas do you want? "</span>))<br>
-        total_price = pizzas <span class="op">*</span> <span class="num">60</span><br>
-        <span class="kw">print</span>(<span class="str">"Total price is:"</span>, total_price)
-      </div>
-      <div class="sim-box">
-        <div class="sim-row">
-          <input class="sim-input" type="number" id="sim6-num" placeholder="כמה פיצות להזמין? (למשל 3)">
-        </div>
-        <button class="cta-btn" style="margin-top:4px; padding:9px;" onclick="runSim6()">חשבו מחיר ▶️</button>
-        <div class="sim-out" id="sim6-out">Total price is: ...</div>
-      </div>
-      <button class="cta-btn" onclick="goTab(7)">לתרגיל 7 – תיקון באגים 🔮</button>
-    </div>
-  </div>
-
-  <!-- TAB 7: EX 7 -->
-  <div id="tab-ex7" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">🔮 תרגיל 7 • תיקון שיקויים שבורים</div>
-      <h1>מצאו את הבאג (Debugging)</h1>
-    </div>
-    <div id="ex7-quiz">
-      <div class="lesson-title" id="ex7-title" style="text-align:center; margin-bottom:8px;"></div>
-      <div class="code-card" id="ex7-code"></div>
-      <div class="hint-box" id="ex7-hint"></div>
-      <div class="options-grid" id="ex7-opts"></div>
-      <div class="status-bar" id="status-7"></div>
-      <button class="cta-btn" id="ex7-next" style="display:none;" onclick="nextEx7()">לשיקוי הבא 🔮</button>
-    </div>
-  </div>
-
-  <!-- TAB 8: EX 8 -->
-  <div id="tab-ex8" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">🐉 תרגיל 8 • אתגר הבוס הראשון</div>
-      <h1>חישוב ממוצע ציונים ושטח</h1>
-    </div>
-    <div class="hint-box">
+<div id="ex6-quiz">
+<div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזו שורה קולטת את כמות הפיצות בצורה נכונה לחישוב?</div>
+<div class="options-grid" id="ex6-opts"></div>
+<div class="status-bar" id="status-6"></div>
+</div>
+<div class="victory-box" id="victory-6">
+<h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 מעולה! הנה הקוד השלם של תרגיל 6:</h3>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex6_pizza_feast.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+        pizzas = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"How many pizzas do you want? "</span>))<br/>
+        total_price = pizzas <span class="op">*</span> <span class="num">60</span><br/>
+<span class="kw">print</span>(<span class="str">"Total price is:"</span>, total_price)
+      </div></div>
+<div class="sim-box">
+<div class="sim-row">
+<input class="sim-input" id="sim6-num" placeholder="כמה פיצות להזמין? (למשל 3)" type="number"/>
+</div>
+<button class="cta-btn" onclick="runSim6()" style="margin-top:4px; padding:9px;">חשבו מחיר ▶️</button>
+<div class="sim-out" id="sim6-out">Total price is: ...</div>
+</div>
+<button class="cta-btn" onclick="goTab(7)">לתרגיל 7 – תיקון באגים 🔮</button>
+</div>
+</div>
+<!-- TAB 7: EX 7 -->
+<div class="tab-panel" id="tab-ex7">
+<div class="hogwarts-banner">
+<div class="badge-gold">🔮 תרגיל 7 • תיקון שיקויים שבורים</div>
+<h1>מצאו את הבאג (Debugging)</h1>
+</div>
+<div id="ex7-quiz">
+<div class="lesson-title" id="ex7-title" style="text-align:center; margin-bottom:8px;"></div>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex7_potion_debugger.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card" id="ex7-code"></div></div>
+<div class="hint-box" id="ex7-hint"></div>
+<div class="options-grid" id="ex7-opts"></div>
+<div class="status-bar" id="status-7"></div>
+<button class="cta-btn" id="ex7-next" onclick="nextEx7()" style="display:none;">לשיקוי הבא 🔮</button>
+</div>
+</div>
+<!-- TAB 8: EX 8 -->
+<div class="tab-panel" id="tab-ex8">
+<div class="hogwarts-banner">
+<div class="badge-gold">🐉 תרגיל 8 • אתגר הבוס הראשון</div>
+<h1>חישוב ממוצע ציונים ושטח</h1>
+</div>
+<div class="hint-box">
       🐉 <b>סוד הקסם:</b> בפייתון, בדיוק כמו בחשבון, כפל וחילוק קודמים לחיבור! לכן כשמחשבים ממוצע של 2 ציונים, חייבים לשים <b>סוגריים</b> סביב החיבור: <span class="en-pill">(g1 + g2) / 2</span>.
     </div>
-    <div id="ex8-quiz">
-      <div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזו נוסחה מחשבת נכון את הממוצע של הציון 80 והציון 100?</div>
-      <div class="options-grid" id="ex8-opts"></div>
-      <div class="status-bar" id="status-8"></div>
-    </div>
-    <div class="victory-box" id="victory-8">
-      <h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 אלופות! הנה הקוד המלא של תרגיל 8 להרצה:</h3>
-      <div class="code-card">
-        grade1 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter first grade: "</span>))<br>
-        grade2 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter second grade: "</span>))<br>
-        avg = (grade1 <span class="op">+</span> grade2) <span class="op">/</span> <span class="num">2</span><br>
-        <span class="kw">print</span>(<span class="str">"The average is:"</span>, avg)
-      </div>
-      <div class="sim-box">
-        <div style="font-size:13px; color:#bae6fd; margin-bottom:6px;">בדקו מחשבון ממוצע חי:</div>
-        <div class="sim-row">
-          <input class="sim-input" type="number" id="sim8-g1" placeholder="ציון 1 (למשל 85)">
-          <input class="sim-input" type="number" id="sim8-g2" placeholder="ציון 2 (למשל 95)">
-        </div>
-        <button class="cta-btn" style="margin-top:4px; padding:9px;" onclick="runSim8()">חשבו ממוצע ▶️</button>
-        <div class="sim-out" id="sim8-out">The average is: ...</div>
-      </div>
-      <button class="cta-btn" onclick="goTab(9)">לאתגר הגמר – תרגיל 9 🏆</button>
-    </div>
-  </div>
-
-  <!-- TAB 9: EX 9 -->
-  <div id="tab-ex9" class="tab-panel">
-    <div class="hogwarts-banner">
-      <div class="badge-gold">🏆 תרגיל 9 • גמר גביע הקוסמים</div>
-      <h1>חידת החלפת הכספות (Swap)</h1>
-    </div>
-    <div class="code-card">
-      cup1 = <span class="str">"Juice"</span><br>
-      cup2 = <span class="str">"Water"</span><br>
-      <span style="color:#64748b;"># איך מחליפים ביניהן כך שב-cup1 יהיה Water וב-cup2 יהיה Juice?</span><br>
-      temp = cup1<br>
-      cup1 = cup2<br>
+<div id="ex8-quiz">
+<div class="lesson-title" style="text-align:center; margin-bottom:10px;">איזו נוסחה מחשבת נכון את הממוצע של הציון 80 והציון 100?</div>
+<div class="options-grid" id="ex8-opts"></div>
+<div class="status-bar" id="status-8"></div>
+</div>
+<div class="victory-box" id="victory-8">
+<h3 style="margin:0 0 8px 0; color:#6ee7b7;">🏆 אלופות! הנה הקוד המלא של תרגיל 8 להרצה:</h3>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex8_stats_calculator.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+        grade1 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter first grade: "</span>))<br/>
+        grade2 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter second grade: "</span>))<br/>
+        avg = (grade1 <span class="op">+</span> grade2) <span class="op">/</span> <span class="num">2</span><br/>
+<span class="kw">print</span>(<span class="str">"The average is:"</span>, avg)
+      </div></div>
+<div class="sim-box">
+<div style="font-size:13px; color:#bae6fd; margin-bottom:6px;">בדקו מחשבון ממוצע חי:</div>
+<div class="sim-row">
+<input class="sim-input" id="sim8-g1" placeholder="ציון 1 (למשל 85)" type="number"/>
+<input class="sim-input" id="sim8-g2" placeholder="ציון 2 (למשל 95)" type="number"/>
+</div>
+<button class="cta-btn" onclick="runSim8()" style="margin-top:4px; padding:9px;">חשבו ממוצע ▶️</button>
+<div class="sim-out" id="sim8-out">The average is: ...</div>
+</div>
+<button class="cta-btn" onclick="goTab(9)">לאתגר הגמר – תרגיל 9 🏆</button>
+</div>
+</div>
+<!-- TAB 9: EX 9 -->
+<div class="tab-panel" id="tab-ex9">
+<div class="hogwarts-banner">
+<div class="badge-gold">🏆 תרגיל 9 • גמר גביע הקוסמים</div>
+<h1>חידת החלפת הכספות (Swap)</h1>
+</div>
+<div class="py-editor"><div class="py-editor-header">
+<div class="py-editor-left">
+<div class="py-editor-dots">
+<span class="py-dot py-dot-red"></span>
+<span class="py-dot py-dot-yellow"></span>
+<span class="py-dot py-dot-green"></span>
+</div>
+<div class="py-editor-title">
+<svg class="py-icon" fill="none" height="14" style="margin-right:2px;" viewbox="0 0 110 110" width="14"><path d="M53.7 2c-25.5 0-23.9 11-23.9 11l.03 11.4h24.4v3.5H19.7S2 26.2 2 52.8c0 26.7 15.4 25.8 15.4 25.8h9.2v-12.8s-.5-15.4 15.1-15.4h24.1s14.4.2 14.4-14V22.3S77.7 2 53.7 2zm-13.1 7.4c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z" fill="#38bdf8"></path><path d="M56.3 108c25.5 0 23.9-11 23.9-11l-.03-11.4H55.8v-3.5h34.5s17.7 1.7 17.7-24.9c0-26.7-15.4-25.8-15.4-25.8h-9.2v12.8s.5 15.4-15.1 15.4H44.6s-14.4-.2-14.4 14v24.1s-1.5 20.3 22.5 20.3zm13.1-7.4c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="#fbbf24"></path></svg>
+<span class="py-filename">ex9_vault_swap.py</span>
+<span class="py-badge">Python 3</span>
+</div>
+</div>
+<button class="py-copy-btn" onclick="copyPyCode(this)" title="העתק קוד פייתון">
+<span>📋</span>
+<span>העתק קוד</span>
+</button>
+</div><div class="code-card">
+      cup1 = <span class="str">"Juice"</span><br/>
+      cup2 = <span class="str">"Water"</span><br/>
+<span style="color:#64748b;"># איך מחליפים ביניהן כך שב-cup1 יהיה Water וב-cup2 יהיה Juice?</span><br/>
+      temp = cup1<br/>
+      cup1 = cup2<br/>
       cup2 = temp
-    </div>
-    <div class="hint-box">
+    </div></div>
+<div class="hint-box">
       🏆 <b>סיפור הכוסות:</b> דמיינו שביד ימין יש כוס מיץ (<span class="en-pill">cup1</span>) וביד שמאל כוס מים (<span class="en-pill">cup2</span>). אי אפשר לשפוך ישר אחת לשנייה בלי שיתערבבו — לכן מביאים <b>כוס שלישית ריקה</b> (<span class="en-pill">temp</span>)!
     </div>
-    <div id="ex9-quiz">
-      <div class="lesson-title" id="ex9-q-title" style="text-align:center; margin-bottom:10px;"></div>
-      <div class="options-grid" id="ex9-opts"></div>
-      <div class="status-bar" id="status-9"></div>
-      <button class="cta-btn" id="ex9-next" style="display:none;" onclick="nextEx9()">לשאלה הבאה 🏆</button>
-    </div>
-  </div>
-
-  <!-- WIZARD STEPPER FOOTER -->
-  <div class="wizard-nav-footer">
-    <button class="wiz-btn wiz-prev" id="wiz-prev-btn" onclick="wizardPrev()" disabled>
-      <span>←</span> שלב קודם
-    </button>
-    <div class="wiz-step-info">
-      <span class="wiz-step-label" id="wiz-step-label">מסע הפייתון השלם</span>
-      <span class="wiz-step-count" id="wiz-step-count">מבוא • שלב 0 מתוך 9</span>
-    </div>
-    <button class="wiz-btn wiz-next" id="wiz-next-btn" onclick="wizardNext()">
-      שלב הבא <span>→</span>
-    </button>
-  </div>
+<div id="ex9-quiz">
+<div class="lesson-title" id="ex9-q-title" style="text-align:center; margin-bottom:10px;"></div>
+<div class="options-grid" id="ex9-opts"></div>
+<div class="status-bar" id="status-9"></div>
+<button class="cta-btn" id="ex9-next" onclick="nextEx9()" style="display:none;">לשאלה הבאה 🏆</button>
 </div>
-
+</div>
+<!-- WIZARD STEPPER FOOTER -->
+<div class="wizard-nav-footer">
+<button class="wiz-btn wiz-prev" disabled="" id="wiz-prev-btn" onclick="wizardPrev()">
+<span>←</span> שלב קודם
+    </button>
+<div class="wiz-step-info">
+<span class="wiz-step-label" id="wiz-step-label">מסע הפייתון השלם</span>
+<span class="wiz-step-count" id="wiz-step-count">מבוא • שלב 0 מתוך 9</span>
+</div>
+<button class="wiz-btn wiz-next" id="wiz-next-btn" onclick="wizardNext()">
+      שלב הבא <span>→</span>
+</button>
+</div>
+</div>
 <script>
 
 const tabIds = ['intro', 'ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex9'];
@@ -1584,6 +1798,47 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
   updateWizardUI(0);
+}
+
+/* PYTHON CODE COPYING */
+function copyPyCode(btn) {
+  const editor = btn.closest('.py-editor');
+  if (!editor) return;
+  const codeCard = editor.querySelector('.code-card');
+  if (!codeCard) return;
+  
+  // Clone to preserve structure and convert <br> to newlines
+  const clone = codeCard.cloneNode(true);
+  clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+  let text = clone.textContent.replace(/\r\n|\r/g, '\n').replace(/\n\s*\n/g, '\n').trim();
+  
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showCopiedFeedback(btn));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showCopiedFeedback(btn);
+    } catch (e) {
+      console.error(e);
+    }
+    document.body.removeChild(ta);
+  }
+}
+
+function showCopiedFeedback(btn) {
+  btn.classList.add('copied');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<span>✓</span><span>הועתק!</span>';
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.innerHTML = orig;
+  }, 2000);
 }
 </script>
 </body>
